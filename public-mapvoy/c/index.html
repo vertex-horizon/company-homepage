@@ -1,0 +1,404 @@
+<!doctype html>
+<!--
+  mapvoy.app/c — iMessage 卡片页（DC-2.1-313，草稿，未部署）。
+
+  决策：
+  - 全部卡片数据只在 URL 的 #fragment 里（v1.<base64url JSON>），浏览器从不把 fragment 发给服务器；
+    本页只在浏览器里解码重画，不发任何带数据的请求，不加统计脚本。
+  - 格式与 App 的 ChartedShared/Messages/MessagesCardLink.swift 相同：k 卡片类型、t 标题、d 本地日键
+    [起, 止]、y 年份、c 国家码、p 0.1° 网格的 Google polyline（精度因子 10）。任一字段不合法 → 整张卡不画，
+    只显示下载入口（与 App 端同样严格）。改格式必须同时改 Swift 与本页并提高版本号。
+  - 地图：正射投影的小地球，陆地轮廓来自 Natural Earth（公有领域）简化到 0.25°（countries.json），
+    去过的国家用冰青填色、路线细线 + 星白点；路线跨度小时自动放大。减少动态效果时不做描线动画。
+  - App Store 徽章必须用苹果官方素材：assets/app-store-badge.svg 需由用户从 Apple Marketing Tools 下载放入；
+    缺图时退回文字按钮。链接带 ct=imessage-card（growth 台账的 campaign 口径）。
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="apple-itunes-app" content="app-id=6761878521">
+  <meta name="color-scheme" content="light dark">
+  <title>Mapvoy card</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --text: #0d1420;
+      --muted: #5b6676;
+      --card: #ffffff;
+      --hairline: rgba(13, 20, 32, 0.08);
+      --ice: #2fb8e6;
+      --space: #050a14;
+      --land: rgba(255, 255, 255, 0.12);
+      --visited: rgba(79, 217, 255, 0.28);
+      --route: #e8f7ff;
+      --dot: #f5faff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #03060c;
+        --text: #eef3fa;
+        --muted: #8a96a8;
+        --card: #0b1220;
+        --hairline: rgba(255, 255, 255, 0.08);
+        --ice: #4fd9ff;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #03060c;
+      --text: #eef3fa;
+      --muted: #8a96a8;
+      --card: #0b1220;
+      --hairline: rgba(255, 255, 255, 0.08);
+      --ice: #4fd9ff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font: 17px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: max(24px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .globe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      background: radial-gradient(120% 90% at 50% 40%, #0b1730 0%, var(--space) 70%);
+    }
+    .details { padding: 18px 20px 20px; }
+    h1 { font-size: 24px; line-height: 1.2; margin: 0 0 6px; font-weight: 650; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+    .meta { color: var(--muted); font-size: 15px; margin: 0; }
+    .meta + .meta { margin-top: 2px; }
+    .cta { text-align: center; padding: 36px 8px 8px; }
+    .cta h2 { font-size: 22px; font-weight: 650; margin: 0 0 18px; letter-spacing: -0.01em; }
+    .badge { display: inline-block; }
+    .badge img { height: 48px; width: auto; display: block; }
+    .badge .fallback {
+      display: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .badge.no-image img { display: none; }
+    .badge.no-image .fallback { display: inline-block; }
+    footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 28px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card" id="card" hidden>
+      <canvas class="globe" id="globe" width="1080" height="720" aria-hidden="true"></canvas>
+      <div class="details">
+        <h1 id="title"></h1>
+        <p class="meta" id="dates" hidden></p>
+        <p class="meta" id="countries" hidden></p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>How far have you been?</h2>
+      <a class="badge" id="badge"
+         href="https://apps.apple.com/app/apple-store/id6761878521?pt=128643349&amp;ct=imessage-card&amp;mt=8">
+        <img src="/assets/app-store-badge.svg" alt="Download on the App Store" id="badge-image">
+        <span class="fallback">Download on the App Store</span>
+      </a>
+    </section>
+
+    <footer id="note" hidden>Places are approximate. This card is drawn from the link itself, and nothing in it is sent to our servers.</footer>
+  </main>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var MAX_POINTS = 200, MAX_TITLE = 80, MAX_COUNTRIES = 60, MAX_FRAGMENT = 5000;
+
+    document.getElementById("badge-image").addEventListener("error", function () {
+      document.getElementById("badge").classList.add("no-image");
+    });
+
+    // ---- Decode (mirror of MessagesCardLink.swift) ----
+
+    function base64UrlDecode(text) {
+      if (!/^[A-Za-z0-9_-]*$/.test(text) || text.length % 4 === 1) return null;
+      var b64 = text.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      try {
+        var binary = atob(b64);
+        var bytes = new Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+      } catch (e) { return null; }
+    }
+
+    function decodePolyline(encoded) {
+      var index = 0, lat = 0, lon = 0, points = [];
+      function next() {
+        var result = 0, shift = 0;
+        while (index < encoded.length) {
+          var raw = encoded.charCodeAt(index++) - 63;
+          if (raw < 0 || raw >= 64 || shift > 25) return null;
+          result |= (raw & 0x1f) << shift;
+          shift += 5;
+          if (raw < 0x20) return (result & 1) ? ~(result >> 1) : (result >> 1);
+        }
+        return null;
+      }
+      while (index < encoded.length) {
+        var dLat = next(), dLon = next();
+        if (dLat === null || dLon === null) return null;
+        lat += dLat; lon += dLon;
+        if (lat < -900 || lat > 900 || lon < -1800 || lon > 1800 || points.length >= MAX_POINTS) return null;
+        points.push([lat / 10, lon / 10]);
+      }
+      return points;
+    }
+
+    function validDayKey(key) {
+      if (typeof key !== "number" || !Number.isInteger(key)) return false;
+      var y = Math.floor(key / 10000), m = Math.floor(key / 100) % 100, d = key % 100;
+      if (y < 1900 || y > 2200 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+      var date = new Date(Date.UTC(y, m - 1, d));
+      return date.getUTCDate() === d && date.getUTCMonth() === m - 1;
+    }
+
+    function cleanTitle(text) {
+      return text.replace(/[\u0000-\u001f\u007f-\u009f]/g, "").trim();
+    }
+
+    function decodeCard(fragment) {
+      if (!fragment || fragment.length > MAX_FRAGMENT || fragment.indexOf("v1.") !== 0) return null;
+      var json = base64UrlDecode(fragment.slice(3));
+      if (json === null) return null;
+      var wire;
+      try { wire = JSON.parse(json); } catch (e) { return null; }
+      if (!wire || typeof wire !== "object" || ["j", "m", "y"].indexOf(wire.k) < 0) return null;
+      var card = { kind: wire.k, title: null, days: null, year: null, countries: [], points: [] };
+      if (wire.t !== undefined) {
+        if (typeof wire.t !== "string") return null;
+        var title = cleanTitle(wire.t);
+        if (!title || Array.from(title).length > MAX_TITLE) return null;
+        card.title = title;
+      }
+      if (wire.d !== undefined) {
+        if (!Array.isArray(wire.d) || wire.d.length !== 2 || !validDayKey(wire.d[0]) || !validDayKey(wire.d[1]) ||
+            wire.d[0] > wire.d[1]) return null;
+        card.days = wire.d;
+      }
+      if (wire.y !== undefined) {
+        if (!Number.isInteger(wire.y) || wire.y < 1900 || wire.y > 2200) return null;
+        card.year = wire.y;
+      }
+      if (wire.c !== undefined) {
+        if (!Array.isArray(wire.c) || wire.c.length > MAX_COUNTRIES) return null;
+        for (var i = 0; i < wire.c.length; i++) {
+          if (typeof wire.c[i] !== "string" || !/^[A-Z]{2}$/.test(wire.c[i])) return null;
+        }
+        card.countries = wire.c;
+      }
+      if (wire.p !== undefined) {
+        if (typeof wire.p !== "string") return null;
+        var points = decodePolyline(wire.p);
+        if (points === null) return null;
+        card.points = points;
+      }
+      return card;
+    }
+
+    // ---- Text ----
+
+    function dayDate(key) {
+      return new Date(Date.UTC(Math.floor(key / 10000), Math.floor(key / 100) % 100 - 1, key % 100));
+    }
+
+    function formatDays(days) {
+      var options = { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" };
+      var formatter = new Intl.DateTimeFormat(navigator.languages, options);
+      if (days[0] === days[1]) return formatter.format(dayDate(days[0]));
+      if (formatter.formatRange) return formatter.formatRange(dayDate(days[0]), dayDate(days[1]));
+      return formatter.format(dayDate(days[0])) + " – " + formatter.format(dayDate(days[1]));
+    }
+
+    function formatCountries(codes) {
+      var names = codes.map(function (code) {
+        try { return new Intl.DisplayNames(navigator.languages, { type: "region" }).of(code) || code; }
+        catch (e) { return code; }
+      });
+      try { return new Intl.ListFormat(navigator.languages, { style: "long", type: "conjunction" }).format(names); }
+      catch (e) { return names.join(", "); }
+    }
+
+    function titleFor(card) {
+      if (card.kind === "j") return card.title || "A shared trip";
+      if (card.kind === "m") return "Places they’ve been";
+      return "Their " + (card.year || "") + " so far";
+    }
+
+    // ---- Globe ----
+
+    var RAD = Math.PI / 180;
+
+    function centroid(points) {
+      var x = 0, y = 0, z = 0;
+      points.forEach(function (p) {
+        var la = p[0] * RAD, lo = p[1] * RAD;
+        x += Math.cos(la) * Math.cos(lo); y += Math.cos(la) * Math.sin(lo); z += Math.sin(la);
+      });
+      var n = Math.sqrt(x * x + y * y + z * z);
+      if (n < 1e-9) return [20, -30];
+      return [Math.asin(z / n) / RAD, Math.atan2(y, x) / RAD];
+    }
+
+    function angularDistance(a, b) {
+      var la1 = a[0] * RAD, la2 = b[0] * RAD, dlo = (b[1] - a[1]) * RAD;
+      var c = Math.sin(la1) * Math.sin(la2) + Math.cos(la1) * Math.cos(la2) * Math.cos(dlo);
+      return Math.acos(Math.max(-1, Math.min(1, c)));
+    }
+
+    function makeProjection(center, radius, cx, cy) {
+      var la0 = center[0] * RAD, lo0 = center[1] * RAD;
+      var sin0 = Math.sin(la0), cos0 = Math.cos(la0);
+      return function (lat, lon) {
+        var la = lat * RAD, dl = lon * RAD - lo0;
+        var cosc = sin0 * Math.sin(la) + cos0 * Math.cos(la) * Math.cos(dl);
+        var x = Math.cos(la) * Math.sin(dl);
+        var y = cos0 * Math.sin(la) - sin0 * Math.cos(la) * Math.cos(dl);
+        if (cosc < 0) {
+          // 背面的点压到地平线上，填色多边形不会穿过球面。
+          var n = Math.sqrt(x * x + y * y) || 1;
+          return { x: cx + radius * x / n, y: cy - radius * y / n, visible: false };
+        }
+        return { x: cx + radius * x, y: cy - radius * y, visible: true };
+      };
+    }
+
+    function drawGlobe(canvas, card, outlines) {
+      var ctx = canvas.getContext("2d");
+      var w = canvas.width, h = canvas.height;
+      var styles = getComputedStyle(document.documentElement);
+      var colors = {
+        land: styles.getPropertyValue("--land").trim(),
+        visited: styles.getPropertyValue("--visited").trim(),
+        route: styles.getPropertyValue("--route").trim(),
+        dot: styles.getPropertyValue("--dot").trim()
+      };
+      var center = card.points.length ? centroid(card.points) : [20, -30];
+      var extent = 0;
+      card.points.forEach(function (p) { extent = Math.max(extent, angularDistance(center, p)); });
+      var base = h * 0.42;
+      // 路线跨度小 → 放大（最多 8×；轮廓只简化到 0.25°，再放大会露出折线感）。
+      var zoom = card.points.length ? Math.max(1, Math.min(8, 0.55 / Math.sin(Math.max(extent, 2 * RAD)))) : 1;
+      var radius = base * zoom, cx = w / 2, cy = h / 2;
+      var project = makeProjection(center, radius, cx, cy);
+      var visited = {};
+      card.countries.forEach(function (code) { visited[code] = true; });
+
+      function frame(progress) {
+        ctx.clearRect(0, 0, w, h);
+        ctx.save();
+        ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.shadowColor = "rgba(79, 217, 255, 0.45)"; ctx.shadowBlur = 28;
+        var ocean = ctx.createRadialGradient(cx - radius * 0.3, cy - radius * 0.35, radius * 0.1, cx, cy, radius);
+        ocean.addColorStop(0, "#14284a"); ocean.addColorStop(1, "#071226");
+        ctx.fillStyle = ocean; ctx.fill();
+        ctx.restore();
+        ctx.save();
+        ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.clip();
+        if (outlines) {
+          Object.keys(outlines).forEach(function (code) {
+            ctx.fillStyle = visited[code] ? colors.visited : colors.land;
+            outlines[code].forEach(function (ring) {
+              ctx.beginPath();
+              var anyVisible = false;
+              for (var i = 0; i < ring.length; i += 2) {
+                var p = project(ring[i + 1] / 10, ring[i] / 10);
+                anyVisible = anyVisible || p.visible;
+                if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+              }
+              ctx.closePath();
+              if (anyVisible) ctx.fill();
+            });
+          });
+        }
+        var shown = Math.max(1, Math.round(card.points.length * progress));
+        var pts = card.points.slice(0, shown).map(function (p) { return project(p[0], p[1]); });
+        if (card.kind === "j" && pts.length > 1) {
+          ctx.strokeStyle = colors.route; ctx.globalAlpha = 0.9; ctx.lineWidth = 3;
+          ctx.shadowColor = "rgba(79, 217, 255, 0.8)"; ctx.shadowBlur = 10;
+          ctx.lineCap = "round"; ctx.lineJoin = "round";
+          ctx.beginPath();
+          var pen = false;
+          pts.forEach(function (p) {
+            if (!p.visible) { pen = false; return; }
+            if (pen) ctx.lineTo(p.x, p.y); else { ctx.moveTo(p.x, p.y); pen = true; }
+          });
+          ctx.stroke();
+          ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+        }
+        pts.forEach(function (p) {
+          if (!p.visible) return;
+          ctx.fillStyle = "rgba(79, 217, 255, 0.22)";
+          ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = colors.dot;
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (card.kind !== "j" || reduce || card.points.length < 3) { frame(1); return; }
+      var start = null, duration = 2500;
+      function step(t) {
+        if (start === null) start = t;
+        var progress = Math.min(1, (t - start) / duration);
+        frame(progress);
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    // ---- Render ----
+
+    var card = decodeCard(location.hash.replace(/^#/, ""));
+    if (!card) return;
+    document.getElementById("card").hidden = false;
+    document.getElementById("note").hidden = false;
+    document.getElementById("title").textContent = titleFor(card);
+    if (card.days) {
+      var dates = document.getElementById("dates");
+      dates.textContent = formatDays(card.days);
+      dates.hidden = false;
+    }
+    if (card.countries.length) {
+      var countries = document.getElementById("countries");
+      countries.textContent = formatCountries(card.countries);
+      countries.hidden = false;
+    }
+    var canvas = document.getElementById("globe");
+    // 只请求同源的静态轮廓文件（不带任何卡片数据）；失败时只画海洋与路线。
+    fetch("/c/countries.json", { credentials: "omit", referrerPolicy: "no-referrer" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; })
+      .then(function (doc) { drawGlobe(canvas, card, doc && doc.countries); });
+  })();
+  </script>
+</body>
+</html>

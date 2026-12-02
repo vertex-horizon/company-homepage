@@ -58,6 +58,8 @@ The product build contains real static entries for `/`, `/support/`, `/privacy/`
 
 `npm run build:mapvoy` exports the same product UI at `/`, with direct `/support/`, `/privacy/`, `/privacy/fr/`, `/terms/`, and `/terms/fr/` entries and `https://mapvoy.app` canonical metadata. Output is isolated in ignored `dist-mapvoy/`; the normal company build remains in `dist/`.
 
+Files in `public-mapvoy/` are copied byte-for-byte to the root of `dist-mapvoy/` only (never to the company build): `/.well-known/apple-app-site-association` (Universal Links for the Mapvoy app; no file extension, plain JSON, served without redirect) and the iMessage card page `/c/` with its `countries.json`. The card page and its URL fragment format are maintained in the app repository (`web/mapvoy.app/`); update both together. Requests for `/c` are redirected by GitHub Pages to `/c/`, and browsers keep the `#fragment` that carries the card data.
+
 The deployment-only repository [mapvoy-homepage](https://github.com/vertex-horizon/mapvoy-homepage) builds this source from a verified mainline commit and hosts the product domain. After merging source changes, run:
 
 ```sh

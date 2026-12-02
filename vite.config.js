@@ -1,9 +1,26 @@
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { createRouteMetadata, routeLanguageAlternates } from './src/charted/routeMetadata.js'
 import { PARENT_SITE } from './src/charted/config.js'
+
+// 产品域专属的根目录文件（Universal Link 的 AASA、iMessage 卡片页 /c/）只进 dist-mapvoy，
+// 不放 public/，避免公司站 www.vertex-horizon.com 也带出这些路径。逐字节复制、不经 Vite 处理：
+// AASA 必须保持无扩展名的原始 JSON，卡片页与 App 端 MessagesCardLink 的 fragment 格式逐字对齐。
+// 点开头的 .well-known 由这里显式复制；upload-pages-artifact@v3 只排除 .git/.github，会带上它。
+function copyTree(source, target) {
+  for (const entry of readdirSync(source, { withFileTypes: true })) {
+    const from = path.join(source, entry.name)
+    const to = path.join(target, entry.name)
+    if (entry.isDirectory()) {
+      mkdirSync(to, { recursive: true })
+      copyTree(from, to)
+    } else if (entry.isFile()) {
+      copyFileSync(from, to)
+    }
+  }
+}
 
 const escapeHTML = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 
@@ -48,6 +65,7 @@ function staticEntries(productSite) {
         manifest.start_url = '/'
         manifest.scope = '/'
         writeFileSync(path.join(dist, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2))
+        copyTree(path.resolve('public-mapvoy'), dist)
       }
       // Pages 不支持自定义 HTTP 301；静态入口提供 meta refresh、replace 与可点击降级，
       // 并以 canonical 指向新域名。仅覆盖已知页面，绝不覆盖 /mapvoy 下的图片等资产。
