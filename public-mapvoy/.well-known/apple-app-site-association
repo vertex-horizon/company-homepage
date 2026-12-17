@@ -5,7 +5,7 @@
         "appIDs": ["B7W4NQZA93.com.vertex-horizon.charted"],
         "components": [
           { "/": "/c", "comment": "iMessage cards (DC-2.1-313). All card data lives in the #fragment, which browsers never send to the server." },
-          { "/": "/c/*", "comment": "Same card page with a trailing path segment." },
+          { "/": "/c/", "comment": "Same card page with a trailing slash (static hosts may redirect /c to /c/). Exact match only: the app accepts /c and /c/ (MessagesCardLink.isCardURL), so /c/<anything> must not open the app." },
           { "/": "/share/*", "comment": "Private shared routes already understood by RouteCodec (privateSharedRoute)." }
         ]
       }
