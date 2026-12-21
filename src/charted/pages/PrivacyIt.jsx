@@ -288,10 +288,10 @@ export default function PrivacyIt({ navigate }) {
       </p>
       <p>
         I trasferimenti coperti dalla Svizzera a{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> e{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> negli Stati Uniti si basano sullo Swiss–U.S. Data Privacy Framework.
-        I trasferimenti soggetti a restrizioni dalla Svizzera a RevenueCat, Inc. sono disciplinati dalle clausole contrattuali
-        tipo della Commissione europea, con gli adattamenti svizzeri, incorporate
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> negli Stati Uniti si basano sullo Swiss–U.S. Data Privacy Framework.
+        I trasferimenti soggetti a restrizioni dalla Svizzera a Backblaze, Inc. e RevenueCat, Inc. sono disciplinati dalle
+        clausole contrattuali tipo della Commissione europea, con gli adattamenti svizzeri, incorporate rispettivamente
+        nell’<a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">addendum sul trattamento dei dati di Backblaze</a> e
         nell’<a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">addendum sul trattamento dei dati di RevenueCat</a>.
         Questi accordi non significano che ogni luogo di trattamento sia coperto dal quadro statunitense
         né che Vertex Horizon Inc. sia essa stessa certificata.
@@ -300,15 +300,16 @@ export default function PrivacyIt({ navigate }) {
       <p>
         Ove si applichi la normativa sulla protezione dei dati dell’UE/SEE o del Regno Unito, i trasferimenti verso
         destinatari negli Stati Uniti si avvalgono delle seguenti garanzie. I trasferimenti coperti verso{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (per Firebase e Google Analytics) e verso{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (per Firebase, Google Analytics e il servizio e-mail Google Workspace che recapita la nostra corrispondenza di assistenza) e verso{' '}
         <a href="https://www.dataprivacyframework.gov/participant/5869" target="_blank" rel="noreferrer">Functional Software, Inc. (Sentry)</a> si basano
         sull’EU–U.S. Data Privacy Framework (quadro UE-USA per la protezione dei dati) e, per i dati del Regno Unito, sulla relativa
         UK Extension (estensione al Regno Unito). Le condizioni sul trattamento dei dati che tali fornitori hanno concluso con noi
         includono le clausole contrattuali tipo della Commissione europea, integrate per i dati del Regno Unito dall’UK International
         Data Transfer Addendum (addendum del Regno Unito sui trasferimenti internazionali di dati), come soluzione di riserva quando
-        tale quadro non si applica a un trasferimento. I trasferimenti coperti verso{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> per il download di file cartografici pubblici si basano sullo stesso
-        quadro e sulla relativa UK Extension. RevenueCat, Inc. non partecipa a tale quadro; i trasferimenti dall’UE/SEE verso
+        tale quadro non si applica a un trasferimento. I trasferimenti verso Backblaze, Inc. per il download di file cartografici
+        pubblici sono soggetti alle clausole contrattuali tipo della Commissione europea, modificate per i dati del Regno Unito
+        dall’UK Addendum, ai sensi
+        dell’<a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">addendum sul trattamento dei dati di Backblaze</a>. RevenueCat, Inc. non partecipa a tale quadro; i trasferimenti dall’UE/SEE verso
         RevenueCat sono soggetti alle clausole contrattuali tipo della Commissione europea e i trasferimenti dal Regno Unito
         all’UK Addendum a tali clausole, incorporati
         nell’<a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">addendum sul trattamento dei dati di RevenueCat</a>.

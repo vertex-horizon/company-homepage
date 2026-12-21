@@ -218,10 +218,11 @@ export default function PrivacyFr({ navigate }) {
       </p>
       <p>
         Les transferts couverts depuis la Suisse vers{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> et{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> aux États-Unis reposent sur le cadre de protection des données Suisse–États-Unis.
-        Les transferts restreints suisses vers RevenueCat, Inc. sont soumis aux clauses contractuelles
-        types de la Commission européenne, adaptées au droit suisse et intégrées à{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> aux États-Unis reposent sur le cadre de protection des données Suisse–États-Unis.
+        Les transferts restreints suisses vers Backblaze, Inc. et RevenueCat, Inc. sont soumis aux clauses
+        contractuelles types de la Commission européenne, adaptées au droit suisse et intégrées respectivement
+        à{' '}
+        <a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">l’avenant de Backblaze relatif au traitement des données</a> et à{' '}
         <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">l’avenant de RevenueCat relatif au traitement des données</a>.
         Ces dispositifs ne signifient pas que tous les lieux de traitement sont couverts par le cadre
         américain ni que Vertex Horizon Inc. est elle-même certifiée.
@@ -230,15 +231,17 @@ export default function PrivacyFr({ navigate }) {
         Lorsque le droit de l’Union européenne/de l’EEE ou du Royaume-Uni en matière de protection des
         données s’applique, les transferts vers des destinataires aux États-Unis reposent sur les garanties
         suivantes. Les transferts couverts vers{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (pour Firebase et Google Analytics) et vers{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (pour Firebase, Google Analytics et le service de messagerie Google Workspace qui achemine notre correspondance d’assistance) et vers{' '}
         <a href="https://www.dataprivacyframework.gov/participant/5869" target="_blank" rel="noreferrer">Functional Software, Inc. (Sentry)</a> reposent sur le
         cadre de protection des données UE–États-Unis et, pour les données du Royaume-Uni, sur son extension
         au Royaume-Uni. Les conditions de traitement des données que ces fournisseurs ont conclues avec nous
         comprennent les clauses contractuelles types de la Commission européenne, complétées pour les données
         du Royaume-Uni par l’avenant relatif aux transferts internationaux de données du Royaume-Uni, à titre
-        subsidiaire lorsque ce cadre ne s’applique pas à un transfert. Les transferts couverts vers{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> pour le téléchargement des fichiers cartographiques
-        publics reposent sur le même cadre et son extension au Royaume-Uni. RevenueCat, Inc. ne participe
+        subsidiaire lorsque ce cadre ne s’applique pas à un transfert. Les transferts vers Backblaze, Inc. pour
+        le téléchargement des fichiers cartographiques publics sont soumis aux clauses contractuelles types
+        de la Commission européenne, modifiées pour les données du Royaume-Uni par l’avenant du Royaume-Uni,
+        en vertu de{' '}
+        <a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">l’avenant de Backblaze relatif au traitement des données</a>. RevenueCat, Inc. ne participe
         pas à ce cadre; les transferts depuis l’UE/l’EEE vers RevenueCat sont soumis aux clauses contractuelles
         types de la Commission européenne, et les transferts depuis le Royaume-Uni à l’avenant du Royaume-Uni
         à ces clauses, intégrés à{' '}

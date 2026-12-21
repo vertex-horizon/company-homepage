@@ -285,25 +285,25 @@ export default function Privacy({ navigate }) {
       </p>
       <p>
         Covered transfers from Switzerland to{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> and{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> in the United States rely on the Swiss–U.S. Data Privacy Framework.
-        Swiss restricted transfers to RevenueCat, Inc. are subject to the European Commission’s
-        standard contractual clauses, with Swiss adaptations, incorporated into{' '}
-        <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">RevenueCat’s data-processing addendum</a>.
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> in the United States rely on the Swiss–U.S. Data Privacy Framework.
+        Swiss restricted transfers to Backblaze, Inc. and RevenueCat, Inc. are subject to the European
+        Commission’s standard contractual clauses, with Swiss adaptations, incorporated into{' '}
+        <a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">Backblaze’s data-processing addendum</a> and{' '}
+        <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">RevenueCat’s data-processing addendum</a>, respectively.
         These arrangements do not mean every processing location is covered by the U.S. framework
         or that Vertex Horizon Inc. is itself certified.
       </p>
       <p>
         Where EU/EEA or UK data-protection law applies, transfers to recipients in the United
         States use the following safeguards. Covered transfers to{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (for Firebase and Google Analytics) and to{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (for Firebase, Google Analytics and the Google Workspace email service that delivers our support correspondence) and to{' '}
         <a href="https://www.dataprivacyframework.gov/participant/5869" target="_blank" rel="noreferrer">Functional Software, Inc. (Sentry)</a> rely on the
         EU–U.S. Data Privacy Framework and, for UK data, its UK Extension. Their data-processing terms
         with us include the European Commission’s standard contractual clauses, with the UK International
         Data Transfer Addendum for UK data, as a fallback when that framework does not apply to a transfer.
-        Covered transfers to{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> for public map-file downloads rely on the same
-        framework and its UK Extension. RevenueCat, Inc. does not participate in the framework; transfers
+        Transfers to Backblaze, Inc. for public map-file downloads are subject to the European Commission’s
+        standard contractual clauses, as modified by the UK Addendum for UK data, under{' '}
+        <a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">Backblaze’s data-processing addendum</a>. RevenueCat, Inc. does not participate in the framework; transfers
         from the EU/EEA to RevenueCat are subject to the European Commission’s standard contractual clauses,
         and transfers from the UK to the UK Addendum to those clauses, incorporated into{' '}
         <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">RevenueCat’s data-processing addendum</a>.

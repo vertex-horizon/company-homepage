@@ -290,10 +290,10 @@ export default function PrivacySv({ navigate }) {
       {/* 审校：§4.2 “Swiss restricted transfers” 是瑞士 FADP 语境的说法，瑞典语没有固定对应术语；本稿译为 schweiziska överföringar … som omfattas av begränsningar（受限制的跨境传输）。“Covered transfers” 译为 överföringar … som omfattas av ramverket。请确认措辞。 */}
       <p>
         Överföringar från Schweiz till{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> och{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> i USA som omfattas av ramverket bygger på Swiss–U.S. Data Privacy Framework.
-        Schweiziska överföringar till RevenueCat, Inc. som omfattas av begränsningar sker enligt Europeiska
-        kommissionens standardavtalsklausuler, med schweiziska anpassningar, som ingår i{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> i USA som omfattas av ramverket bygger på Swiss–U.S. Data Privacy Framework.
+        Schweiziska överföringar till Backblaze, Inc. och RevenueCat, Inc. som omfattas av begränsningar sker
+        enligt Europeiska kommissionens standardavtalsklausuler, med schweiziska anpassningar, som ingår i{' '}
+        <a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">Backblazes personuppgiftsbiträdesavtal (data processing addendum)</a> respektive{' '}
         <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">RevenueCats personuppgiftsbiträdesavtal (data processing addendum)</a>.
         Dessa arrangemang innebär inte att varje plats för behandling omfattas av det amerikanska ramverket
         eller att Vertex Horizon Inc. självt är certifierat.
@@ -302,16 +302,17 @@ export default function PrivacySv({ navigate }) {
       <p>
         När dataskyddslagstiftningen i EU/EES eller Storbritannien är tillämplig används följande skyddsåtgärder
         vid överföringar till mottagare i USA. Överföringar som omfattas av ramverket till{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (för Firebase och Google Analytics) och till{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (för Firebase, Google Analytics och den e-posttjänst i Google Workspace som levererar vår supportkorrespondens) och till{' '}
         <a href="https://www.dataprivacyframework.gov/participant/5869" target="_blank" rel="noreferrer">Functional Software, Inc. (Sentry)</a> bygger på
         EU–U.S. Data Privacy Framework (ramverket för dataskydd mellan EU och USA) och, för uppgifter från
         Storbritannien, på dess brittiska tillägg (UK Extension). Deras personuppgiftsbiträdesavtal med oss
         innehåller Europeiska kommissionens standardavtalsklausuler, för uppgifter från Storbritannien med det
         brittiska tillägget om internationella dataöverföringar (UK International Data Transfer Addendum), som
         reservlösning när ramverket inte omfattar en överföring.
-        Överföringar som omfattas av ramverket till{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> för nedladdning av offentliga kartfiler bygger på samma
-        ramverk och dess brittiska tillägg. RevenueCat, Inc. deltar inte i ramverket; överföringar från EU/EES
+        Överföringar till Backblaze, Inc. för nedladdning av offentliga kartfiler omfattas av Europeiska
+        kommissionens standardavtalsklausuler, för uppgifter från Storbritannien ändrade genom det brittiska
+        tillägget (UK Addendum), enligt{' '}
+        <a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">Backblazes personuppgiftsbiträdesavtal (data processing addendum)</a>. RevenueCat, Inc. deltar inte i ramverket; överföringar från EU/EES
         till RevenueCat omfattas av Europeiska kommissionens standardavtalsklausuler, och överföringar från
         Storbritannien av det brittiska tillägget (UK Addendum) till dessa klausuler, som ingår i{' '}
         <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">RevenueCats personuppgiftsbiträdesavtal (data processing addendum)</a>.

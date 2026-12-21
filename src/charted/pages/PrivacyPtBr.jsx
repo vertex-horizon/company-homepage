@@ -289,10 +289,10 @@ export default function PrivacyPtBr({ navigate }) {
       {/* 审校：§4.2 原文的跨境传输保障只覆盖瑞士（Swiss–U.S. DPF、瑞士化 SCC）与 EU/EEA、英国（2026-12-20 新增段）。LGPD art. 33 及 ANPD Resolução CD/ANPD nº 19/2024（标准合同条款）对从巴西向境外传输另有机制要求，本稿未提及巴西的传输依据；是否需要补写属法务决定，本稿不新增。§4.4（单独的 JSON 段落）同样涉及巴西用户的境外传输告知，请一并审阅。 */}
       <p>
         As transferências abrangidas da Suíça para a{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> e a{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> nos Estados Unidos se baseiam no Swiss–U.S. Data Privacy Framework.
-        As transferências restritas da Suíça para a RevenueCat, Inc. estão sujeitas às cláusulas contratuais-padrão
-        da Comissão Europeia, com adaptações suíças, incorporadas ao{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> nos Estados Unidos se baseiam no Swiss–U.S. Data Privacy Framework.
+        As transferências restritas da Suíça para a Backblaze, Inc. e para a RevenueCat, Inc. estão sujeitas às cláusulas
+        contratuais-padrão da Comissão Europeia, com adaptações suíças, incorporadas, respectivamente, ao{' '}
+        <a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">aditivo de tratamento de dados da Backblaze</a> e ao{' '}
         <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">aditivo de tratamento de dados da RevenueCat</a>.
         Esses mecanismos não significam que todos os locais de tratamento estejam abrangidos pela estrutura dos EUA
         nem que a própria Vertex Horizon Inc. seja certificada.
@@ -301,17 +301,18 @@ export default function PrivacyPtBr({ navigate }) {
       <p>
         Quando se aplicar a legislação de proteção de dados da UE/do EEE ou do Reino Unido, as transferências para
         destinatários nos Estados Unidos adotam as salvaguardas a seguir. As transferências abrangidas para a{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (para o Firebase e o Google Analytics) e para a{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (para o Firebase, o Google Analytics e o serviço de e-mail do Google Workspace que entrega nossa correspondência de suporte) e para a{' '}
         <a href="https://www.dataprivacyframework.gov/participant/5869" target="_blank" rel="noreferrer">Functional Software, Inc. (Sentry)</a> se baseiam no
         EU–U.S. Data Privacy Framework (Estrutura de Privacidade de Dados UE–EUA) e, para dados do Reino Unido, na sua
         UK Extension (extensão para o Reino Unido). Os termos de tratamento de dados firmados por esses fornecedores
         conosco incluem as cláusulas contratuais-padrão da Comissão Europeia, complementadas, para dados do Reino Unido,
         pelo UK International Data Transfer Addendum (aditivo do Reino Unido para transferências internacionais de dados),
-        como alternativa quando essa estrutura não se aplicar a uma transferência. As transferências abrangidas para a{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> para o download de arquivos de mapas públicos se baseiam na mesma
-        estrutura e na sua UK Extension. A RevenueCat, Inc. não participa dessa estrutura; as transferências da UE/do EEE
+        como alternativa quando essa estrutura não se aplicar a uma transferência. As transferências para a Backblaze, Inc.
+        para o download de arquivos de mapas públicos estão sujeitas às cláusulas contratuais-padrão da Comissão Europeia,
+        modificadas, para dados do Reino Unido, pelo UK Addendum (aditivo do Reino Unido), nos termos do{' '}
+        <a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">aditivo de tratamento de dados da Backblaze</a>. A RevenueCat, Inc. não participa dessa estrutura; as transferências da UE/do EEE
         para a RevenueCat estão sujeitas às cláusulas contratuais-padrão da Comissão Europeia, e as transferências do
-        Reino Unido, ao UK Addendum (aditivo do Reino Unido) a essas cláusulas, incorporados ao{' '}
+        Reino Unido, ao UK Addendum a essas cláusulas, incorporados ao{' '}
         <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">aditivo de tratamento de dados da RevenueCat</a>.
         De acordo com a{' '}
         <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noreferrer">Política de Privacidade da Apple</a>, os dados pessoais de pessoas no EEE, no Reino Unido e

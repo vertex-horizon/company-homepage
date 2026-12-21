@@ -287,9 +287,9 @@ export default function PrivacyKo({ navigate }) {
       </p>
       <p>
         스위스에서 미국의{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> 및{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a>로의 해당 이전은 Swiss–U.S. Data Privacy Framework에 근거합니다.
-        스위스에서 RevenueCat, Inc.로의 제한된 이전에는{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a>로의 해당 이전은 Swiss–U.S. Data Privacy Framework에 근거합니다.
+        스위스에서 Backblaze, Inc. 및 RevenueCat, Inc.로의 제한된 이전에는 각각{' '}
+        <a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">Backblaze의 데이터 처리 부속서</a> 및{' '}
         <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">RevenueCat의 데이터 처리 부속서</a>에
         포함된, 스위스에 맞게 조정된 유럽연합 집행위원회의 표준계약조항이 적용됩니다.
         이러한 조치는 모든 처리 장소가 미국 프레임워크의 적용을 받는다거나
@@ -299,15 +299,15 @@ export default function PrivacyKo({ navigate }) {
       <p>
         EU/EEA 또는 영국의 개인정보 보호법이 적용되는 경우, 미국에 있는 수령자로의 이전에는 다음과 같은 보호조치가
         적용됩니다.{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a>(Firebase 및 Google Analytics 관련) 및{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a>(Firebase, Google Analytics 및 당사 지원 관련 서신을 전달하는 Google Workspace 이메일 서비스 관련) 및{' '}
         <a href="https://www.dataprivacyframework.gov/participant/5869" target="_blank" rel="noreferrer">Functional Software, Inc. (Sentry)</a>로의 해당 이전은
         EU–U.S. Data Privacy Framework(EU–미국 데이터 프라이버시 프레임워크)에 근거하며, 영국 데이터의 경우 그
         UK Extension(영국 확장)에 근거합니다. 이들 제공자와 당사 간의 데이터 처리 약관에는 해당 프레임워크가 이전에
         적용되지 않는 경우의 대비책으로 유럽연합 집행위원회의 표준계약조항이 포함되어 있으며, 영국 데이터에는 영국 국제
         데이터 이전 부속서(UK International Data Transfer Addendum)가 함께 적용됩니다.
-        공개 지도 파일 다운로드를 위한{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a>로의 해당 이전은 동일한
-        프레임워크와 그 UK Extension에 근거합니다. RevenueCat, Inc.는 해당 프레임워크에 참여하지 않습니다. EU/EEA에서
+        공개 지도 파일 다운로드를 위한 Backblaze, Inc.로의 이전에는{' '}
+        <a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">Backblaze의 데이터 처리 부속서</a>에 따라 유럽연합 집행위원회의 표준계약조항이 적용되며, 영국
+        데이터의 경우 영국 부속서(UK Addendum)에 따라 수정된 조항이 적용됩니다. RevenueCat, Inc.는 해당 프레임워크에 참여하지 않습니다. EU/EEA에서
         RevenueCat으로의 이전에는 유럽연합 집행위원회의 표준계약조항이, 영국에서의 이전에는 해당 조항에 대한 영국
         부속서(UK Addendum)가 적용되며, 이는{' '}
         <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">RevenueCat의 데이터 처리 부속서</a>에 포함되어 있습니다.{' '}

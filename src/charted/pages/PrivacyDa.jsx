@@ -292,10 +292,11 @@ export default function PrivacyDa({ navigate }) {
       {/* 审校：§4.2「Swiss restricted transfers」是瑞士 FADP 下需额外保障的跨境传输概念，丹麦语没有对应法定术语，暂译「overførsler fra Schweiz, der kræver særlige garantier」；「standard contractual clauses」用欧盟委员会决定丹麦语版术语 standardkontraktbestemmelser。 */}
       <p>
         Omfattede overførsler fra Schweiz til{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> og{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> i USA bygger på Swiss–U.S. Data Privacy Framework.
-        Overførsler fra Schweiz til RevenueCat, Inc., der kræver særlige garantier, er underlagt Europa-Kommissionens
-        standardkontraktbestemmelser med schweiziske tilpasninger, som er indarbejdet i{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> i USA bygger på Swiss–U.S. Data Privacy Framework.
+        Overførsler fra Schweiz til Backblaze, Inc. og RevenueCat, Inc., der kræver særlige garantier, er underlagt
+        Europa-Kommissionens standardkontraktbestemmelser med schweiziske tilpasninger, som er indarbejdet i
+        henholdsvis{' '}
+        <a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">Backblazes tillæg om databehandling</a> og{' '}
         <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">RevenueCats tillæg om databehandling</a>.
         Disse ordninger betyder ikke, at alle behandlingssteder er omfattet af den amerikanske ramme,
         eller at Vertex Horizon Inc. selv er certificeret.
@@ -304,16 +305,17 @@ export default function PrivacyDa({ navigate }) {
       <p>
         Hvor databeskyttelseslovgivningen i EU/EØS eller Storbritannien finder anvendelse, gælder følgende garantier
         for overførsler til modtagere i USA. Omfattede overførsler til{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (for Firebase og Google Analytics) og til{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (for Firebase, Google Analytics og den e-mailtjeneste i Google Workspace, der leverer vores supportkorrespondance) og til{' '}
         <a href="https://www.dataprivacyframework.gov/participant/5869" target="_blank" rel="noreferrer">Functional Software, Inc. (Sentry)</a> bygger på
         EU–U.S. Data Privacy Framework (rammen for databeskyttelse mellem EU og USA) og, for oplysninger fra
         Storbritannien, på dens britiske udvidelse (UK Extension). Deres databehandleraftaler med os indeholder
         Europa-Kommissionens standardkontraktbestemmelser, for oplysninger fra Storbritannien suppleret med det
         britiske tillæg om internationale dataoverførsler (UK International Data Transfer Addendum), som
         reserveløsning, når rammen ikke dækker en overførsel.
-        Omfattede overførsler til{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> ved download af offentlige kortfiler bygger på samme
-        ramme og dens britiske udvidelse. RevenueCat, Inc. deltager ikke i rammen; overførsler fra EU/EØS til
+        Overførsler til Backblaze, Inc. ved download af offentlige kortfiler er underlagt Europa-Kommissionens
+        standardkontraktbestemmelser, for oplysninger fra Storbritannien ændret ved det britiske tillæg
+        (UK Addendum), i henhold til{' '}
+        <a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">Backblazes tillæg om databehandling</a>. RevenueCat, Inc. deltager ikke i rammen; overførsler fra EU/EØS til
         RevenueCat er underlagt Europa-Kommissionens standardkontraktbestemmelser, og overførsler fra
         Storbritannien er underlagt det britiske tillæg (UK Addendum) til disse bestemmelser, som er indarbejdet i{' '}
         <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">RevenueCats tillæg om databehandling</a>.

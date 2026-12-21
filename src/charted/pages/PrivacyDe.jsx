@@ -288,10 +288,10 @@ export default function PrivacyDe({ navigate }) {
       </p>
       <p>
         Erfasste Übermittlungen aus der Schweiz an die{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> und die{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> in den Vereinigten Staaten stützen sich auf das Swiss–U.S. Data Privacy Framework.
-        Übermittlungen aus der Schweiz an die RevenueCat, Inc., die Beschränkungen unterliegen, sind durch die
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> in den Vereinigten Staaten stützen sich auf das Swiss–U.S. Data Privacy Framework.
+        Übermittlungen aus der Schweiz an die Backblaze, Inc. und die RevenueCat, Inc., die Beschränkungen unterliegen, sind durch die
         Standardvertragsklauseln der Europäischen Kommission mit Schweizer Anpassungen abgesichert, die in den{' '}
+        <a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">Auftragsverarbeitungszusatz von Backblaze</a> bzw. in den{' '}
         <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">Auftragsverarbeitungszusatz von RevenueCat</a> aufgenommen sind.
         Diese Regelungen bedeuten weder, dass jeder Verarbeitungsort durch den US-Rahmen abgedeckt ist,
         noch dass die Vertex Horizon Inc. selbst zertifiziert ist.
@@ -300,16 +300,17 @@ export default function PrivacyDe({ navigate }) {
       <p>
         Soweit das Datenschutzrecht der EU/des EWR oder des Vereinigten Königreichs anwendbar ist, werden Übermittlungen
         an Empfänger in den Vereinigten Staaten durch die folgenden Garantien abgesichert. Erfasste Übermittlungen an die{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (für Firebase und Google Analytics) und an die{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (für Firebase, Google Analytics und den E-Mail-Dienst von Google Workspace, über den unsere Support-Korrespondenz zugestellt wird) und an die{' '}
         <a href="https://www.dataprivacyframework.gov/participant/5869" target="_blank" rel="noreferrer">Functional Software, Inc. (Sentry)</a> stützen sich auf das
         EU–U.S. Data Privacy Framework (Datenschutzrahmen EU–USA) und, für Daten aus dem Vereinigten Königreich, auf dessen
         UK Extension (Erweiterung für das Vereinigte Königreich). Die mit uns vereinbarten Datenverarbeitungsbedingungen dieser
         Anbieter enthalten die Standardvertragsklauseln der Europäischen Kommission, für Daten aus dem Vereinigten Königreich
         ergänzt um den Zusatz des Vereinigten Königreichs für internationale Datenübermittlungen (UK International Data Transfer
         Addendum), als Rückfalllösung, wenn dieser Rahmen eine Übermittlung nicht abdeckt.
-        Erfasste Übermittlungen an die{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> für das Herunterladen öffentlicher Kartendateien stützen sich auf denselben
-        Rahmen und dessen UK Extension. Die RevenueCat, Inc. nimmt nicht an diesem Rahmen teil; Übermittlungen aus der EU/dem EWR
+        Übermittlungen an die Backblaze, Inc. für das Herunterladen öffentlicher Kartendateien unterliegen den
+        Standardvertragsklauseln der Europäischen Kommission, für Daten aus dem Vereinigten Königreich geändert durch den
+        UK-Zusatz (UK Addendum), gemäß dem{' '}
+        <a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">Auftragsverarbeitungszusatz von Backblaze</a>. Die RevenueCat, Inc. nimmt nicht an diesem Rahmen teil; Übermittlungen aus der EU/dem EWR
         an RevenueCat unterliegen den Standardvertragsklauseln der Europäischen Kommission und Übermittlungen aus dem Vereinigten
         Königreich dem UK-Zusatz (UK Addendum) zu diesen Klauseln, die in den{' '}
         <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">Auftragsverarbeitungszusatz von RevenueCat</a> aufgenommen sind.

@@ -289,10 +289,11 @@ export default function PrivacyNl({ navigate }) {
       {/* 审校：§4.2 “standard contractual clauses” 译为 modelcontractbepalingen（欧盟委员会 2021/914 号实施决定荷兰语版用语）；AVG 第 46(2)(c) 条正文用 “standaardbepalingen inzake gegevensbescherming”。“data-processing agreement/addendum” 译为 verwerkersovereenkomst（AVG 第 28 条的通行荷兰语叫法）。 */}
       <p>
         Gedekte doorgiften vanuit Zwitserland aan{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> en{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> in de Verenigde Staten berusten op het Swiss–U.S. Data Privacy Framework.
-        Op Zwitserse doorgiften aan RevenueCat, Inc. waarvoor beperkingen gelden, zijn de modelcontractbepalingen
-        van de Europese Commissie van toepassing, met Zwitserse aanpassingen, zoals opgenomen in de{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> in de Verenigde Staten berusten op het Swiss–U.S. Data Privacy Framework.
+        Op Zwitserse doorgiften aan Backblaze, Inc. en RevenueCat, Inc. waarvoor beperkingen gelden, zijn de
+        modelcontractbepalingen van de Europese Commissie van toepassing, met Zwitserse aanpassingen, zoals
+        opgenomen in respectievelijk de{' '}
+        <a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">verwerkersovereenkomst (data-processing addendum) van Backblaze</a> en de{' '}
         <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">verwerkersovereenkomst (data-processing addendum) van RevenueCat</a>.
         Deze regelingen betekenen niet dat elke verwerkingslocatie onder het Amerikaanse kader valt
         of dat Vertex Horizon Inc. zelf gecertificeerd is.
@@ -301,16 +302,17 @@ export default function PrivacyNl({ navigate }) {
       <p>
         Waar de gegevensbeschermingswetgeving van de EU/EER of het Verenigd Koninkrijk van toepassing is, gelden
         voor doorgiften aan ontvangers in de Verenigde Staten de volgende waarborgen. Gedekte doorgiften aan{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (voor Firebase en Google Analytics) en aan{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (voor Firebase, Google Analytics en de e-maildienst van Google Workspace waarmee onze supportcorrespondentie wordt bezorgd) en aan{' '}
         <a href="https://www.dataprivacyframework.gov/participant/5869" target="_blank" rel="noreferrer">Functional Software, Inc. (Sentry)</a> berusten op het
         EU–U.S. Data Privacy Framework (het EU-Amerikaanse kader voor gegevensbescherming) en, voor gegevens uit het
         Verenigd Koninkrijk, op de Britse uitbreiding daarvan (UK Extension). Hun verwerkersovereenkomsten met ons
         bevatten de modelcontractbepalingen van de Europese Commissie, voor gegevens uit het Verenigd Koninkrijk
         aangevuld met het Britse addendum inzake internationale gegevensdoorgifte (UK International Data Transfer
         Addendum), als terugvaloptie wanneer dat kader een doorgifte niet dekt.
-        Gedekte doorgiften aan{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> voor het downloaden van openbare kaartbestanden berusten op
-        hetzelfde kader en de Britse uitbreiding daarvan. RevenueCat, Inc. neemt niet deel aan het kader; op
+        Op doorgiften aan Backblaze, Inc. voor het downloaden van openbare kaartbestanden zijn de
+        modelcontractbepalingen van de Europese Commissie van toepassing, voor gegevens uit het Verenigd
+        Koninkrijk gewijzigd door het Britse addendum (UK Addendum), op grond van de{' '}
+        <a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">verwerkersovereenkomst (data-processing addendum) van Backblaze</a>. RevenueCat, Inc. neemt niet deel aan het kader; op
         doorgiften vanuit de EU/EER aan RevenueCat zijn de modelcontractbepalingen van de Europese Commissie van
         toepassing, en op doorgiften vanuit het Verenigd Koninkrijk het Britse addendum (UK Addendum) bij die
         bepalingen, zoals opgenomen in de{' '}

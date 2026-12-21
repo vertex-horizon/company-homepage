@@ -291,9 +291,9 @@ export default function PrivacyJa({ navigate }) {
       </p>
       <p>
         スイスから米国の
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> および
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> への対象となる移転は、Swiss–U.S. Data Privacy Framework に基づいています。
-        RevenueCat, Inc. へのスイスからの制限付き移転は、
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> への対象となる移転は、Swiss–U.S. Data Privacy Framework に基づいています。
+        Backblaze, Inc. および RevenueCat, Inc. へのスイスからの制限付き移転は、それぞれ
+        <a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">Backblaze のデータ処理補遺</a>および
         <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">RevenueCat のデータ処理補遺</a>に組み込まれた、
         スイス向けの修正を加えた欧州委員会の標準契約条項の対象となります。
         これらの措置は、すべての処理場所が米国のフレームワークの対象であることや、
@@ -303,15 +303,15 @@ export default function PrivacyJa({ navigate }) {
       <p>
         EU/EEA または英国のデータ保護法が適用される場合、米国の受領者への移転には以下の保護措置が用いられます。
         対象となる移転のうち、{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a>（Firebase および Google Analytics 向け）および{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a>（Firebase、Google Analytics、および当社のサポートに関するやり取りを配信する Google Workspace のメールサービス向け）および{' '}
         <a href="https://www.dataprivacyframework.gov/participant/5869" target="_blank" rel="noreferrer">Functional Software, Inc. (Sentry)</a> への移転は、
         EU–U.S. Data Privacy Framework（EU・米国間データプライバシーフレームワーク）に基づき、英国のデータについてはその
         UK Extension（英国拡張）に基づいています。これらの事業者と当社とのデータ処理条件には、当該フレームワークが移転に
         適用されない場合の予備的措置として、欧州委員会の標準契約条項（英国のデータについては英国国際データ移転補遺
         （UK International Data Transfer Addendum）を併用）が含まれています。
-        対象となる移転のうち、公開地図ファイルのダウンロードのための{' '}
-        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> への移転は、同じ
-        フレームワークおよびその UK Extension に基づいています。RevenueCat, Inc. は当該フレームワークに参加していません。
+        公開地図ファイルのダウンロードのための Backblaze, Inc. への移転は、
+        <a href="https://www.backblaze.com/company/policy/dpa-module-2" target="_blank" rel="noreferrer">Backblaze のデータ処理補遺</a>に基づき、欧州委員会の標準契約条項（英国のデータについては英国補遺
+        （UK Addendum）により修正されたもの）の対象となります。RevenueCat, Inc. は当該フレームワークに参加していません。
         EU/EEA から RevenueCat への移転は欧州委員会の標準契約条項の対象となり、英国からの移転は当該条項に対する英国補遺
         （UK Addendum）の対象となります。これらは{' '}
         <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">RevenueCat のデータ処理補遺</a>に組み込まれています。
