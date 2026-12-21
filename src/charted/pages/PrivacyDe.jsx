@@ -6,7 +6,7 @@ import { SUPPORT_EMAIL } from '../config.js'
 import { LegalDraftNotice, LegalLanguageLinks } from './LegalTranslation.jsx'
 
 /**
- * 待法务审校，未生效：德语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）。
+ * 待法务审校，未生效：德语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）；2026-12-20 按英文源修订同步：§4.2 EU/EEA、英国传输依据，条款版本号与菜单路径，Apple Account。
  *
  * 发布条件：当地懂法律的审校者审校通过、删除下方 LegalDraftNotice、routeMetadata 里本页 draft 改为 false
  * 之后才算发布；在此之前本页只是草稿。英文 Privacy.jsx 是事实与义务的权威来源，本页与之冲突时以英文为准。
@@ -24,7 +24,7 @@ export default function PrivacyDe({ navigate }) {
       <header>
         <h1>Datenschutzerklärung</h1>
         <div className="c-doc-meta">
-          <span><strong>Zuletzt aktualisiert:</strong> 2. November 2026</span>
+          <span><strong>Zuletzt aktualisiert:</strong> 20. Dezember 2026</span>
           <span><strong>Datum des Inkrafttretens:</strong> 1. Oktober 2026</span>
         </div>
       </header>
@@ -46,14 +46,13 @@ export default function PrivacyDe({ navigate }) {
         nicht das Verhalten einer älteren installierten App.
       </p>
 
-      {/* 审校：全文 “Apple ID” 按英文源译作 Apple-ID；但条款页 §4 英文源写的是 “Apple Account”，Apple 德语官方现称 “Apple Account”。两页用词是否统一为 Apple Account，请法务与英文源一并决定。 */}
       <div className="c-doc-summary">
         <strong>Kurzfassung:</strong> Mapvoy ist eine App, bei der Datenschutz an erster Stelle steht.
         Wir betreiben kein Backend, das Ihre Fotomediathek oder Ihre lokale Reisedatenbank speichert, und halten
         keine Kopien davon auf entfernten Servern vor. Apple-Dienste
         verarbeiten Karten- und Adressanfragen. Wir nutzen Apple und RevenueCat für Käufe, Firebase und
         Sentry für Diagnosen sowie für eine optionale Nutzungsanalyse. Diese Dienste erhalten technische
-        Kennungen und die unten beschriebenen Informationen. Wir erhalten weder Ihre Apple-ID noch Ihre Zahlungsdaten.
+        Kennungen und die unten beschriebenen Informationen. Wir erhalten weder Ihren Apple Account noch Ihre Zahlungsdaten.
       </div>
 
       <h2>1. Auf dem Gerät verarbeitete Informationen</h2>
@@ -125,7 +124,7 @@ export default function PrivacyDe({ navigate }) {
       <ul>
         <li><strong>Was:</strong> Apple wickelt Zahlungen ab. RevenueCat erhält den Kauf- und Transaktionsverlauf und den Abonnementstatus sowie eine zufällig generierte, dauerhafte App-Nutzer-ID, die auch als App-Account-Token von StoreKit verwendet wird. Version 1.1 sendet außerdem Abonnentenattribute zu Build-Variante, grober Region und Diagnosekohorte; in Versionen mit dem Datenschutz-Update entfallen diese von Mapvoy definierten Abonnentenattribute. Die SDKs von RevenueCat und Apple können weiterhin gewöhnliche App-, Geräte-, Storefront-/Länder- und Verbindungsinformationen erhalten, die für den Betrieb ihrer Dienste erforderlich sind.</li>
         <li><strong>Warum:</strong> Kaufvalidierung, Wiederherstellung von Käufen, Abonnementverwaltung und Abonnementanalyse.</li>
-        <li><strong>Steuerung:</strong> Die Kaufdienste arbeiten unabhängig vom Schalter für die optionale Nutzungsanalyse. Wir erhalten weder Ihre Apple-ID noch Ihre Zahlungskartendaten oder Ihre Rechnungsadresse.</li>
+        <li><strong>Steuerung:</strong> Die Kaufdienste arbeiten unabhängig vom Schalter für die optionale Nutzungsanalyse. Wir erhalten weder Ihren Apple Account noch Ihre Zahlungskartendaten oder Ihre Rechnungsadresse.</li>
       </ul>
 
       <p>
@@ -297,6 +296,30 @@ export default function PrivacyDe({ navigate }) {
         Diese Regelungen bedeuten weder, dass jeder Verarbeitungsort durch den US-Rahmen abgedeckt ist,
         noch dass die Vertex Horizon Inc. selbst zertifiziert ist.
       </p>
+      {/* 审校：§4.2 EU/EEA、英国到美国传输段为 2026-12-20 英文源新增，机翻待审。 */}
+      <p>
+        Soweit das Datenschutzrecht der EU/des EWR oder des Vereinigten Königreichs anwendbar ist, werden Übermittlungen
+        an Empfänger in den Vereinigten Staaten durch die folgenden Garantien abgesichert. Erfasste Übermittlungen an die{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (für Firebase und Google Analytics) und an die{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5869" target="_blank" rel="noreferrer">Functional Software, Inc. (Sentry)</a> stützen sich auf das
+        EU–U.S. Data Privacy Framework (Datenschutzrahmen EU–USA) und, für Daten aus dem Vereinigten Königreich, auf dessen
+        UK Extension (Erweiterung für das Vereinigte Königreich). Die mit uns vereinbarten Datenverarbeitungsbedingungen dieser
+        Anbieter enthalten die Standardvertragsklauseln der Europäischen Kommission, für Daten aus dem Vereinigten Königreich
+        ergänzt um den Zusatz des Vereinigten Königreichs für internationale Datenübermittlungen (UK International Data Transfer
+        Addendum), als Rückfalllösung, wenn dieser Rahmen eine Übermittlung nicht abdeckt.
+        Erfasste Übermittlungen an die{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> für das Herunterladen öffentlicher Kartendateien stützen sich auf denselben
+        Rahmen und dessen UK Extension. Die RevenueCat, Inc. nimmt nicht an diesem Rahmen teil; Übermittlungen aus der EU/dem EWR
+        an RevenueCat unterliegen den Standardvertragsklauseln der Europäischen Kommission und Übermittlungen aus dem Vereinigten
+        Königreich dem UK-Zusatz (UK Addendum) zu diesen Klauseln, die in den{' '}
+        <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">Auftragsverarbeitungszusatz von RevenueCat</a> aufgenommen sind.
+        Laut der{' '}
+        <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noreferrer">Datenschutzrichtlinie von Apple</a> ist für personenbezogene Daten von Personen im EWR, im Vereinigten Königreich und
+        in der Schweiz die Apple Distribution International Limited in Irland verantwortlich, und die internationalen
+        Übermittlungen von Apple unterliegen Standardvertragsklauseln. Diese Regelungen bedeuten nicht, dass die Vertex Horizon Inc.
+        selbst nach dem Data Privacy Framework zertifiziert ist. Ihre Fotomediathek, Ihre lokale Reisedatenbank und die Verarbeitung
+        durch Foundation Models auf dem Gerät sind nicht Teil dieser Übermittlungen.
+      </p>
       <p>
         Google-Dienste umfassen die Google LLC in den Vereinigten Staaten und können eine Verarbeitung in anderen
         Ländern oder Gebieten einschließen. Google veröffentlicht dienstspezifische Informationen zu den{' '}
@@ -334,7 +357,7 @@ export default function PrivacyDe({ navigate }) {
       <p>
         Mapvoy bietet Abonnementprodukte an („Mapvoy Pro“). Abonnementtransaktionen werden von Apple abgewickelt.
         RevenueCat verarbeitet den Transaktionsverlauf, den Abonnementstatus und die in §2.4 beschriebenen App-Kennungen.
-        Wir sehen weder Ihre Apple-ID noch Ihre Zahlungsmethode oder Ihre Rechnungsadresse.
+        Wir sehen weder Ihren Apple Account noch Ihre Zahlungsmethode oder Ihre Rechnungsadresse.
       </p>
       <p>So verwalten oder kündigen Sie Ihr Abonnement:</p>
       <ol>
@@ -384,7 +407,7 @@ export default function PrivacyDe({ navigate }) {
       {/* 审校：§7 “Data Controls” 取 App 德语设置页的行名 „Datenverwaltung“（SettingsView 实际文案）；该页导航标题为 „Daten“，帮助文案另有 „Datenkontrolle“，App 内三处不一致，建议 App 审校时统一后再回改本页。 */}
       <ul>
         <li><strong>Lokale Daten:</strong> Ihre gespeicherten Reisen sind in Mapvoy verfügbar. Wir halten keine entfernte Kopie Ihrer Fotomediathek oder Reisedatenbank vor und können diese lokalen Einträge nicht von einem Server löschen. Verwalten Sie sie auf Ihrem Gerät mit den unten beschriebenen Steuerelementen.</li>
-        <li><strong>Löschung:</strong> Verwenden Sie Einstellungen → Datenverwaltung für die lokalen Steuerelemente oder entfernen Sie die App. Beim Auslagern bleiben die Daten erhalten. Keine dieser Maßnahmen löscht Fotos, externe Exporte oder Backups, Apple-Abonnements, Kaufaufzeichnungen oder Diagnosedaten, die Anbieter bereits erhalten haben. Anträge an uns betreffen nur Aufzeichnungen, die tatsächlich bei uns vorliegen oder die Anbieter für uns verarbeiten, etwa Support-Korrespondenz, Kaufaufzeichnungen oder Diagnosedaten. Wir bearbeiten sie entsprechend den anwendbaren Rechten und Aufbewahrungspflichten; wir teilen Ihnen mit, wenn keine passende Aufzeichnung vorliegt oder eine gesetzliche Aufbewahrungspflicht besteht. Anfragen zu Apple-Konto und Zahlungen können Sie auch an Apple richten.</li>
+        <li><strong>Löschung:</strong> Verwenden Sie Einstellungen → Datenverwaltung für die lokalen Steuerelemente oder entfernen Sie die App. Beim Auslagern bleiben die Daten erhalten. Keine dieser Maßnahmen löscht Fotos, externe Exporte oder Backups, Apple-Abonnements, Kaufaufzeichnungen oder Diagnosedaten, die Anbieter bereits erhalten haben. Anträge an uns betreffen nur Aufzeichnungen, die tatsächlich bei uns vorliegen oder die Anbieter für uns verarbeiten, etwa Support-Korrespondenz, Kaufaufzeichnungen oder Diagnosedaten. Wir bearbeiten sie entsprechend den anwendbaren Rechten und Aufbewahrungspflichten; wir teilen Ihnen mit, wenn keine passende Aufzeichnung vorliegt oder eine gesetzliche Aufbewahrungspflicht besteht. Anfragen zu Apple Account und Zahlungen können Sie auch an Apple richten.</li>
         <li><strong>Export:</strong> Einstellungen → Datenverwaltung → Daten exportieren bietet ausgewählte Daten als JSON, CSV oder GPX. Diese Dateien sind kein vollständiges, wiederherstellbares Backup und enthalten weder Originalfotodateien noch alle Bearbeitungen und Einstellungen. In Versionen mit dem Datenschutz-Update sichert die separate Funktion „Backup &amp; Wiederherstellung“ die von ihr unterstützten personenbezogenen Einträge; sie kopiert weder Originaldateien aus Fotos noch jede Einstellung.</li>
         <li><strong>Steuerung des Teilens:</strong> Einstellungen → Datenschutz &amp; Sicherheit → Nutzungsanalyse teilen / Absturzberichte teilen. Das Deaktivieren beendet das entsprechende Teilen; zuvor empfangene Berichte werden dadurch nicht gelöscht.</li>
       </ul>

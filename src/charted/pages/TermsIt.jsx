@@ -5,7 +5,7 @@ import { SUPPORT_EMAIL } from '../config.js'
 import { LegalDraftNotice, LegalLanguageLinks } from './LegalTranslation.jsx'
 
 /**
- * 待法务审校，未生效：意大利语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）。
+ * 待法务审校，未生效：意大利语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）；2026-12-20 按英文源修订同步：§4.2 EU/EEA、英国传输依据，条款版本号与菜单路径，Apple Account。
  *
  * 发布条件：当地法律审校通过、删除下方 LegalDraftNotice、routeMetadata 里本页 draft 改为 false 之后才算发布；
  * 在此之前本页只是草稿，不构成对用户的告知或合同条款。
@@ -19,7 +19,7 @@ export default function TermsIt({ navigate }) {
       <header>
         <h1>Condizioni d’uso</h1>
         <div className="c-doc-meta">
-          <span><strong>Ultimo aggiornamento:</strong> 2 novembre 2026</span>
+          <span><strong>Ultimo aggiornamento:</strong> 20 dicembre 2026</span>
           <span><strong>Data di entrata in vigore:</strong> 1° ottobre 2026</span>
         </div>
       </header>
@@ -103,7 +103,7 @@ export default function TermsIt({ navigate }) {
 
       <h2>3. Acquisti di Mapvoy Pro</h2>
       <p>
-        I piani mensile e annuale sono abbonamenti a rinnovo automatico. La versione 1.1.1 mostra i prezzi
+        I piani mensile e annuale sono abbonamenti a rinnovo automatico. Mapvoy mostra i prezzi
         restituiti dall’App Store nella valuta del Suo storefront, senza sostituirli con un prezzo fisso
         in dollari statunitensi quando il prezzo non è disponibile. La conferma d’acquisto di Apple indica
         l’importo, il periodo di fatturazione e l’offerta applicabili. Un importo annuale diviso per dodici è solo un
@@ -130,9 +130,9 @@ export default function TermsIt({ navigate }) {
       </p>
 
       <h2>4. Gestione, annullamento, ripristino o richiesta di rimborso</h2>
-      {/* 审校：§4 第 1 段——英文源写「In version 1.1.1 … Settings → Profile → Your Mapvoy Pro → Manage or Cancel Subscription」。1.1.1 没有意大利语界面，当前 App 意大利语资源里也没有「Your Mapvoy Pro」「Manage or Cancel Subscription」（现行界面为「Mapvoy Pro」「Gestisci abbonamento」）；译文保留这两个英文原名加引号，Settings/Profile 用现行意大利语界面名。英文源的 1.1.1 版本号表述可能已过时，建议先改英文源再定意大利语菜单路径。iPhone 系统路径按 iOS 意大利语「Impostazioni → [nome] → Abbonamenti」。 */}
+      {/* 审校：§4 第 1 段——App 内菜单路径取 App 意大利语界面现行文案（Impostazioni → Mapvoy Pro → Gestisci abbonamento）；iPhone 系统路径按 iOS 意大利语「Impostazioni → [nome] → Abbonamenti」。 */}
       <p>
-        Nella versione 1.1.1, apra Impostazioni → Profilo → «Your Mapvoy Pro» → «Manage or Cancel Subscription»
+        Nell’App, apra Impostazioni → Mapvoy Pro → Gestisci abbonamento
         per aprire direttamente il pannello di gestione di Apple. Può anche aprire Impostazioni di iPhone → [il Suo
         nome] → Abbonamenti → Mapvoy e seguire le istruzioni di Apple per l’annullamento. Utilizzi
         l’Account Apple associato all’acquisto. La fine dell’accesso è indicata da Apple e può
@@ -214,7 +214,7 @@ export default function TermsIt({ navigate }) {
         Rappresentata da Guikai Huang, Presidente e Amministratore delegato (President and Chief Executive Officer).
       </p>
       <p>
-        Consulti Impostazioni → Info → Note di terze parti nell’App per le licenze e le attribuzioni dei componenti
+        Consulti Impostazioni → Info e note legali → Note di terze parti nell’App per le licenze e le attribuzioni dei componenti
         e delle risorse inclusi. L’uso di tali risorse non implica l’approvazione da parte dei rispettivi
         autori.
       </p>

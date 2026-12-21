@@ -6,7 +6,7 @@ import { SUPPORT_EMAIL } from '../config.js'
 import { LegalDraftNotice, LegalLanguageLinks } from './LegalTranslation.jsx'
 
 /**
- * 待法务审校，未生效：韩语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）。
+ * 待法务审校，未生效：韩语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）；2026-12-20 按英文源修订同步：§4.2 EU/EEA、英国传输依据，条款版本号与菜单路径，Apple Account。
  *
  * 发布条件：韩国法务审校通过、删除本页的 LegalDraftNotice、routeMetadata.js 里 privacyKo 的 draft 改为 false，
  * 三者都完成后才算发布。英文 Privacy.jsx 是事实与义务的权威来源；本页只是它的译本，不增删、不改写法律实质，
@@ -22,7 +22,7 @@ export default function PrivacyKo({ navigate }) {
       <header>
         <h1>개인정보 처리방침</h1>
         <div className="c-doc-meta">
-          <span><strong>최종 업데이트:</strong> 2026년 11월 2일</span>
+          <span><strong>최종 업데이트:</strong> 2026년 12월 20일</span>
           <span><strong>시행일:</strong> 2026년 10월 1일</span>
         </div>
       </header>
@@ -51,7 +51,7 @@ export default function PrivacyKo({ navigate }) {
         그 원격 사본도 보유하지 않습니다. 지도 및 주소 요청은 Apple 서비스가
         처리합니다. 당사는 구입에는 Apple과 RevenueCat을, 진단에는 Firebase와
         Sentry를 이용하며, 선택 사항인 사용 분석도 이용합니다. 이들 서비스는 기술적
-        식별자와 아래에 설명된 정보를 받습니다. 당사는 이용자의 Apple ID나 결제 정보를 받지 않습니다.
+        식별자와 아래에 설명된 정보를 받습니다. 당사는 이용자의 Apple 계정이나 결제 정보를 받지 않습니다.
       </div>
 
       <h2>1. 기기에서 처리하는 정보</h2>
@@ -124,7 +124,7 @@ export default function PrivacyKo({ navigate }) {
       <ul>
         <li><strong>처리 항목:</strong> 결제는 Apple이 처리합니다. RevenueCat은 구입/거래 내역과 구독 상태, 그리고 StoreKit 앱 계정 토큰으로도 사용되는 무작위로 생성된 영구 앱 사용자 ID를 받습니다. 버전 1.1은 빌드 종류, 광역 지역, 진단 집단(cohort) 구독자 속성도 전송하며, 개인정보 보호 업데이트가 포함된 버전에서는 Mapvoy가 정의한 이러한 구독자 속성이 제거됩니다. RevenueCat과 Apple의 SDK는 여전히 서비스 운영에 필요한 일반적인 앱, 기기, 스토어프런트/국가, 연결 정보를 받을 수 있습니다.</li>
         <li><strong>처리 목적:</strong> 구입 검증, 구입 항목 복원, 구독 관리, 구독 분석.</li>
-        <li><strong>선택권:</strong> 구입 서비스는 선택 사항인 사용 분석 스위치와 별개로 작동합니다. 당사는 이용자의 Apple ID, 결제 카드 정보, 청구지 주소를 받지 않습니다.</li>
+        <li><strong>선택권:</strong> 구입 서비스는 선택 사항인 사용 분석 스위치와 별개로 작동합니다. 당사는 이용자의 Apple 계정, 결제 카드 정보, 청구지 주소를 받지 않습니다.</li>
       </ul>
 
       <p>
@@ -269,7 +269,7 @@ export default function PrivacyKo({ navigate }) {
       </ul>
 
       <h3>4.2 처리 장소 및 국외 이전 보호조치</h3>
-      {/* 审校：§4.2——「Transfer Safeguards」译为「국외 이전 보호조치」（개인정보 보호법 第28条之8 用语）；「standard contractual clauses」译「표준계약조항」；「Swiss–U.S. Data Privacy Framework」保留英文名并加韩文说明「스위스–미국 데이터 프라이버시 프레임워크」。本节只描述瑞士出境安排，未新增 PIPA 第28条之8 要求的韩国出境告知事项（移转国家、时间与方法、接收方名称与联系方式等）。 */}
+      {/* 审校：§4.2——「Transfer Safeguards」译为「국외 이전 보호조치」（개인정보 보호법 第28条之8 用语）；「standard contractual clauses」译「표준계약조항」；「Swiss–U.S. Data Privacy Framework」保留英文名并加韩文说明「스위스–미국 데이터 프라이버시 프레임워크」。本节只描述瑞士及 EU/EEA、英国出境安排，未新增 PIPA 第28条之8 要求的韩国出境告知事项（移转国家、时间与方法、接收方名称与联系方式等）。 */}
       <p>
         Vertex Horizon Inc.는 미국에 소재합니다. 당사의 개인정보 및 지원 담당 연락처는
         미국에 있으며, 이메일 제공자는 다른 국가에서 메시지를 처리할 수 있습니다.
@@ -294,6 +294,28 @@ export default function PrivacyKo({ navigate }) {
         포함된, 스위스에 맞게 조정된 유럽연합 집행위원회의 표준계약조항이 적용됩니다.
         이러한 조치는 모든 처리 장소가 미국 프레임워크의 적용을 받는다거나
         Vertex Horizon Inc. 자체가 인증을 받았다는 의미가 아닙니다.
+      </p>
+      {/* 审校：§4.2 EU/EEA、英国到美国传输段为 2026-12-20 英文源新增，机翻待审。 */}
+      <p>
+        EU/EEA 또는 영국의 개인정보 보호법이 적용되는 경우, 미국에 있는 수령자로의 이전에는 다음과 같은 보호조치가
+        적용됩니다.{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a>(Firebase 및 Google Analytics 관련) 및{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5869" target="_blank" rel="noreferrer">Functional Software, Inc. (Sentry)</a>로의 해당 이전은
+        EU–U.S. Data Privacy Framework(EU–미국 데이터 프라이버시 프레임워크)에 근거하며, 영국 데이터의 경우 그
+        UK Extension(영국 확장)에 근거합니다. 이들 제공자와 당사 간의 데이터 처리 약관에는 해당 프레임워크가 이전에
+        적용되지 않는 경우의 대비책으로 유럽연합 집행위원회의 표준계약조항이 포함되어 있으며, 영국 데이터에는 영국 국제
+        데이터 이전 부속서(UK International Data Transfer Addendum)가 함께 적용됩니다.
+        공개 지도 파일 다운로드를 위한{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a>로의 해당 이전은 동일한
+        프레임워크와 그 UK Extension에 근거합니다. RevenueCat, Inc.는 해당 프레임워크에 참여하지 않습니다. EU/EEA에서
+        RevenueCat으로의 이전에는 유럽연합 집행위원회의 표준계약조항이, 영국에서의 이전에는 해당 조항에 대한 영국
+        부속서(UK Addendum)가 적용되며, 이는{' '}
+        <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">RevenueCat의 데이터 처리 부속서</a>에 포함되어 있습니다.{' '}
+        <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noreferrer">Apple의 개인정보 처리방침</a>에 따르면 EEA, 영국 및 스위스에 있는
+        개인의 개인정보에 대한 개인정보처리자(컨트롤러)는 아일랜드의 Apple Distribution International Limited이며, Apple의
+        국외 이전에는 표준계약조항이 적용됩니다. 이러한 조치는 Vertex Horizon Inc. 자체가 Data Privacy Framework에 따른
+        인증을 받았다는 의미가 아닙니다. 이용자의 사진 보관함, 기기 내 여행 데이터베이스, 기기 내 Foundation Models 처리는
+        이러한 이전에 포함되지 않습니다.
       </p>
       <p>
         Google 서비스에는 미국의 Google LLC가 관여하며 다른 국가 또는 지역에서의 처리가 수반될 수
@@ -332,7 +354,7 @@ export default function PrivacyKo({ navigate }) {
       <p>
         Mapvoy는 구독 상품(“Mapvoy Pro”)을 제공합니다. 구독 거래는 Apple이 처리합니다.
         RevenueCat은 §2.4에서 설명한 거래 내역, 구독 상태, 앱 식별자를 처리합니다.
-        당사는 이용자의 Apple ID, 결제 수단, 청구지 주소를 볼 수 없습니다.
+        당사는 이용자의 Apple 계정, 결제 수단, 청구지 주소를 볼 수 없습니다.
       </p>
       <p>구독을 관리하거나 취소하려면:</p>
       {/* 审校：§5——管理订阅的步骤按韩语 iOS 的官方叫法译为「‘설정’ 앱 → 사용자 이름 → 구독」；Apple 支持链接改为韩国区路径 support.apple.com/ko-kr/HT202039（原为 support.apple.com/HT202039）。「mandatory consumer rights」译「강행적인 소비자 권리」。 */}

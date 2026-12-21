@@ -6,7 +6,7 @@ import { SUPPORT_EMAIL } from '../config.js'
 import { LegalDraftNotice, LegalLanguageLinks } from './LegalTranslation.jsx'
 
 /**
- * 待法务审校，未生效：丹麦语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）。
+ * 待法务审校，未生效：丹麦语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）；2026-12-20 按英文源修订同步：§4.2 EU/EEA、英国传输依据，条款版本号与菜单路径，Apple Account。
  *
  * 发布条件：当地懂丹麦数据保护法与消费者法的人审校通过、删除下方 LegalDraftNotice、
  * routeMetadata 里本页 draft 改为 false 之后才算发布。英文 Privacy.jsx 是事实与义务的权威来源，
@@ -25,7 +25,7 @@ export default function PrivacyDa({ navigate }) {
       <header>
         <h1>Privatlivspolitik</h1>
         <div className="c-doc-meta">
-          <span><strong>Sidst opdateret:</strong> 2. november 2026</span>
+          <span><strong>Sidst opdateret:</strong> 20. december 2026</span>
           <span><strong>Ikrafttrædelsesdato:</strong> 1. oktober 2026</span>
         </div>
       </header>
@@ -53,7 +53,7 @@ export default function PrivacyDa({ navigate }) {
         har ingen fjernkopier af dem. Apples tjenester
         behandler kort- og adresseforespørgsler. Vi bruger Apple og RevenueCat til køb, Firebase og
         Sentry til diagnosticering samt valgfri brugsanalyse. Disse tjenester modtager tekniske
-        identifikatorer og de oplysninger, der er beskrevet nedenfor. Vi modtager ikke dit Apple-id eller dine betalingsoplysninger.
+        identifikatorer og de oplysninger, der er beskrevet nedenfor. Vi modtager ikke din Apple-konto eller dine betalingsoplysninger.
       </div>
 
       <h2>1. Oplysninger, vi behandler på enheden</h2>
@@ -128,7 +128,7 @@ export default function PrivacyDa({ navigate }) {
         {/* 审校：§2.4「StoreKit app account token」是 Apple 的技术名（appAccountToken），保留英文；「entitlements」全文译 adgangsrettigheder（Pro 使用权），以免与法律意义上的 rettigheder（权利）混淆。 */}
         <li><strong>Hvad:</strong> Apple behandler betalinger. RevenueCat modtager købs-/transaktionshistorik og abonnementsstatus samt et tilfældigt genereret, vedvarende appbruger-id, der også bruges som StoreKit app account token. Version 1.1 sender også abonnentattributter for build-variant, overordnet region og diagnosekohorte; versioner med privatlivsopdateringen fjerner disse Mapvoy-definerede abonnentattributter. RevenueCats og Apples SDK’er kan stadig modtage almindelige oplysninger om app, enhed, storefront/land og forbindelse, som er nødvendige for at drive deres tjenester.</li>
         <li><strong>Hvorfor:</strong> Validering af køb, gendannelse af køb, administration af abonnementer og abonnementsanalyse.</li>
-        <li><strong>Kontrol:</strong> Købstjenester fungerer uafhængigt af kontakten for valgfri brugsanalyse. Vi modtager ikke dit Apple-id, dine betalingskortoplysninger eller din faktureringsadresse.</li>
+        <li><strong>Kontrol:</strong> Købstjenester fungerer uafhængigt af kontakten for valgfri brugsanalyse. Vi modtager ikke din Apple-konto, dine betalingskortoplysninger eller din faktureringsadresse.</li>
       </ul>
 
       <p>
@@ -300,6 +300,30 @@ export default function PrivacyDa({ navigate }) {
         Disse ordninger betyder ikke, at alle behandlingssteder er omfattet af den amerikanske ramme,
         eller at Vertex Horizon Inc. selv er certificeret.
       </p>
+      {/* 审校：§4.2 EU/EEA、英国到美国传输段为 2026-12-20 英文源新增，机翻待审。 */}
+      <p>
+        Hvor databeskyttelseslovgivningen i EU/EØS eller Storbritannien finder anvendelse, gælder følgende garantier
+        for overførsler til modtagere i USA. Omfattede overførsler til{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (for Firebase og Google Analytics) og til{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5869" target="_blank" rel="noreferrer">Functional Software, Inc. (Sentry)</a> bygger på
+        EU–U.S. Data Privacy Framework (rammen for databeskyttelse mellem EU og USA) og, for oplysninger fra
+        Storbritannien, på dens britiske udvidelse (UK Extension). Deres databehandleraftaler med os indeholder
+        Europa-Kommissionens standardkontraktbestemmelser, for oplysninger fra Storbritannien suppleret med det
+        britiske tillæg om internationale dataoverførsler (UK International Data Transfer Addendum), som
+        reserveløsning, når rammen ikke dækker en overførsel.
+        Omfattede overførsler til{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> ved download af offentlige kortfiler bygger på samme
+        ramme og dens britiske udvidelse. RevenueCat, Inc. deltager ikke i rammen; overførsler fra EU/EØS til
+        RevenueCat er underlagt Europa-Kommissionens standardkontraktbestemmelser, og overførsler fra
+        Storbritannien er underlagt det britiske tillæg (UK Addendum) til disse bestemmelser, som er indarbejdet i{' '}
+        <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">RevenueCats tillæg om databehandling</a>.
+        Ifølge{' '}
+        <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noreferrer">Apples privatlivspolitik</a> er Apple Distribution International Limited i Irland
+        dataansvarlig for personoplysninger om personer i EØS, Storbritannien og Schweiz, og Apples
+        internationale overførsler er underlagt standardkontraktbestemmelser. Disse ordninger betyder ikke, at
+        Vertex Horizon Inc. selv er certificeret under Data Privacy Framework. Dit fotobibliotek, din lokale
+        rejsedatabase og behandlingen med Foundation Models på enheden er ikke en del af disse overførsler.
+      </p>
       <p>
         Googles tjenester involverer Google LLC i USA og kan involvere behandling i andre
         lande eller territorier. Google offentliggør tjenestespecifikke oplysninger om{' '}
@@ -337,7 +361,7 @@ export default function PrivacyDa({ navigate }) {
       <p>
         Mapvoy tilbyder abonnementsprodukter (“Mapvoy Pro”). Abonnementstransaktioner håndteres af Apple.
         RevenueCat behandler den transaktionshistorik, den abonnementsstatus og de appidentifikatorer, der er beskrevet i §2.4.
-        Vi ser ikke dit Apple-id, din betalingsmetode eller din faktureringsadresse.
+        Vi ser ikke din Apple-konto, din betalingsmetode eller din faktureringsadresse.
       </p>
       <p>Sådan administrerer eller opsiger du dit abonnement:</p>
       <ol>

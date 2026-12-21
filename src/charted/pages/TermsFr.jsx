@@ -13,7 +13,7 @@ export default function TermsFr({ navigate }) {
       <header>
         <h1>Conditions d’utilisation</h1>
         <div className="c-doc-meta">
-          <span><strong>Dernière mise à jour :</strong> 2 novembre 2026</span>
+          <span><strong>Dernière mise à jour :</strong> 20 décembre 2026</span>
           <span><strong>Date d’entrée en vigueur :</strong> 1er octobre 2026</span>
         </div>
       </header>
@@ -106,7 +106,7 @@ export default function TermsFr({ navigate }) {
       <h2>3. Achats Mapvoy Pro</h2>
       <p>
         Les formules mensuelle et annuelle sont des abonnements renouvelés automatiquement.
-        La version 1.1.1 affiche les prix renvoyés par l’App Store dans la devise de votre boutique,
+        Mapvoy affiche les prix renvoyés par l’App Store dans la devise de votre boutique,
         sans leur substituer un prix fixe en dollars américains lorsque le prix est indisponible.
         La confirmation d’achat d’Apple indique le montant, la période de facturation et l’offre
         applicables. Un montant annuel divisé par douze sert uniquement de comparaison :
@@ -138,7 +138,7 @@ export default function TermsFr({ navigate }) {
 
       <h2>4. Gestion, annulation, restauration et remboursement</h2>
       <p>
-        Dans la version 1.1.1, ouvrez Settings → Profile → Your Mapvoy Pro → Manage or Cancel
+        Dans l’Application, ouvrez Settings → Mapvoy Pro → Manage
         Subscription pour accéder directement au panneau de gestion d’Apple. Vous pouvez aussi
         ouvrir Réglages sur votre iPhone → votre nom → Abonnements → Mapvoy et suivre les
         instructions d’Apple. Utilisez le compte Apple associé à l’achat. Apple indique la fin
@@ -296,7 +296,7 @@ export default function TermsFr({ navigate }) {
         Représentée par Guikai Huang, President et Chief Executive Officer.
       </p>
       <p>
-        Consultez Settings → About → Third-Party Notices dans l’Application pour les licences
+        Consultez Settings → About &amp; Legal → Third-Party Notices dans l’Application pour les licences
         et attributions des composants et ressources inclus. L’utilisation de ces ressources
         n’implique aucune approbation de leurs créateurs.
       </p>

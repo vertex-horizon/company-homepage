@@ -5,7 +5,7 @@ import { SUPPORT_EMAIL } from '../config.js'
 import { LegalDraftNotice, LegalLanguageLinks } from './LegalTranslation.jsx'
 
 /**
- * 待法务审校，未生效：德语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）。
+ * 待法务审校，未生效：德语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）；2026-12-20 按英文源修订同步：§4.2 EU/EEA、英国传输依据，条款版本号与菜单路径，Apple Account。
  *
  * 发布条件：当地懂法律的审校者审校通过、删除下方 LegalDraftNotice、routeMetadata 里本页 draft 改为 false
  * 之后才算发布；在此之前本页只是草稿。英文 Terms.jsx 是事实与义务的权威来源，本页与之冲突时以英文为准。
@@ -23,7 +23,7 @@ export default function TermsDe({ navigate }) {
       <header>
         <h1>Nutzungsbedingungen</h1>
         <div className="c-doc-meta">
-          <span><strong>Zuletzt aktualisiert:</strong> 2. November 2026</span>
+          <span><strong>Zuletzt aktualisiert:</strong> 20. Dezember 2026</span>
           <span><strong>Datum des Inkrafttretens:</strong> 1. Oktober 2026</span>
         </div>
       </header>
@@ -105,7 +105,7 @@ export default function TermsDe({ navigate }) {
 
       <h2>3. Käufe von Mapvoy Pro</h2>
       <p>
-        Monats- und Jahrestarife sind sich automatisch verlängernde Abonnements. Version 1.1.1 zeigt die vom
+        Monats- und Jahrestarife sind sich automatisch verlängernde Abonnements. Mapvoy zeigt die vom
         App Store zurückgegebenen Preise in der Währung Ihrer Storefront an und setzt keinen festen
         US-Dollar-Preis ein, wenn keine Preise verfügbar sind. Die Kaufbestätigung von Apple zeigt den
         maßgeblichen Betrag, den Abrechnungszeitraum und das Angebot. Ein durch zwölf geteilter Jahresbetrag dient nur
@@ -132,9 +132,9 @@ export default function TermsDe({ navigate }) {
       </p>
 
       <h2>4. Verwalten, kündigen, wiederherstellen oder Erstattung beantragen</h2>
-      {/* 审校：§4 首段英文源描述的是 1.1.1 的路径 “Settings → Profile → Your Mapvoy Pro → Manage or Cancel Subscription”。1.1.1 没有德语界面，且当前 App（1.3.x）德语界面里没有这两个名称（现行路径为 Einstellungen → Mapvoy Pro → „Abo verwalten“），故 “Your Mapvoy Pro”“Manage or Cancel Subscription” 保留英文并加引号，Einstellungen / Profil 用德语界面名。英文源本身疑似过时，建议与英文页一并更新。iPhone 系统路径用 Apple 德语 iOS 的「Einstellungen → [Name] → Abonnements」。 */}
+      {/* 审校：§4 iPhone 系统路径用 Apple 德语 iOS 的「Einstellungen → [Name] → Abonnements」。 */}
       <p>
-        In Version 1.1.1 öffnen Sie Einstellungen → Profil → „Your Mapvoy Pro“ → „Manage or Cancel Subscription“,
+        Öffnen Sie in der App Einstellungen → Mapvoy Pro → Abo verwalten,
         um direkt das Verwaltungsfenster von Apple aufzurufen. Sie können auch die iPhone-Einstellungen → Ihr
         Name → Abonnements → Mapvoy öffnen und den Kündigungsanweisungen von Apple folgen. Verwenden Sie den
         Apple Account, der mit dem Kauf verknüpft ist. Das Ende des Zugangs wird von Apple angezeigt und kann
@@ -213,7 +213,6 @@ export default function TermsDe({ navigate }) {
         Delaware Secretary of State, Division of Corporations. Registernummer in Delaware (File Number): 10514361.
         Vertreten durch Guikai Huang, President und Chief Executive Officer.
       </p>
-      {/* 审校：§6 英文源写 “Settings → About → Third-Party Notices”；当前 App 德语界面的实际路径是 Einstellungen → „Info & Rechtliches“（About & Legal，位于「Hilfe & Info」分组）→ „Hinweise zu Drittanbietern“，故用实际界面名「Info & Rechtliches」。若审校要求严格对应英文 “About”，可改为「Info」。 */}
       <p>
         Unter Einstellungen → Info &amp; Rechtliches → Hinweise zu Drittanbietern finden Sie in der App die Lizenzen und Quellenangaben
         der enthaltenen Komponenten und Ressourcen. Die Nutzung dieser Ressourcen bedeutet nicht, dass deren Urheber

@@ -6,7 +6,7 @@ import { SUPPORT_EMAIL } from '../config.js'
 import { LegalDraftNotice, LegalLanguageLinks } from './LegalTranslation.jsx'
 
 /**
- * 待法务审校，未生效：荷兰语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）。
+ * 待法务审校，未生效：荷兰语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）；2026-12-20 按英文源修订同步：§4.2 EU/EEA、英国传输依据，条款版本号与菜单路径，Apple Account。
  *
  * 发布条件：懂荷兰 / 比利时隐私法的审校者审校通过，删除页面顶部的 LegalDraftNotice，
  * 并把 routeMetadata.js 里本页的 draft 改为 false，之后才算发布。英文版是事实与义务的权威来源；
@@ -24,7 +24,7 @@ export default function PrivacyNl({ navigate }) {
       <header>
         <h1>Privacybeleid</h1>
         <div className="c-doc-meta">
-          <span><strong>Laatst bijgewerkt:</strong> 2 november 2026</span>
+          <span><strong>Laatst bijgewerkt:</strong> 20 december 2026</span>
           <span><strong>Ingangsdatum:</strong> 1 oktober 2026</span>
         </div>
       </header>
@@ -52,7 +52,7 @@ export default function PrivacyNl({ navigate }) {
         daarvan geen kopieën op afstand. Diensten van Apple
         verwerken kaart- en adresverzoeken. Wij gebruiken Apple en RevenueCat voor aankopen, Firebase en
         Sentry voor diagnostiek, en optionele gebruiksanalyse. Deze diensten ontvangen technische
-        identificatoren en de hieronder beschreven informatie. Wij ontvangen uw Apple ID of betaalgegevens niet.
+        identificatoren en de hieronder beschreven informatie. Wij ontvangen uw Apple Account of betaalgegevens niet.
       </div>
 
       <h2>1. Gegevens die wij op uw apparaat verwerken</h2>
@@ -125,7 +125,7 @@ export default function PrivacyNl({ navigate }) {
       <ul>
         <li><strong>Wat:</strong> Apple verwerkt betalingen. RevenueCat ontvangt de aankoop- en transactiegeschiedenis en de abonnementsstatus, en een willekeurig gegenereerde, blijvende app-gebruikers-ID die ook als StoreKit-app-accounttoken wordt gebruikt. Versie 1.1 stuurt daarnaast abonnee-attributen voor buildvariant, globale regio en diagnostisch cohort; versies met de privacy-update verwijderen deze door Mapvoy gedefinieerde abonnee-attributen. De SDK’s van RevenueCat en Apple kunnen nog steeds gangbare informatie over de app, het apparaat, de storefront/het land en de verbinding ontvangen die nodig is om hun diensten te laten werken.</li>
         <li><strong>Waarom:</strong> Validatie van aankopen, herstel van aankopen, abonnementsbeheer en abonnementsanalyse.</li>
-        <li><strong>Beheer:</strong> Aankoopdiensten werken los van de optionele schakelaar voor gebruiksanalyse. Wij ontvangen uw Apple ID, betaalkaartgegevens of factuuradres niet.</li>
+        <li><strong>Beheer:</strong> Aankoopdiensten werken los van de optionele schakelaar voor gebruiksanalyse. Wij ontvangen uw Apple Account, betaalkaartgegevens of factuuradres niet.</li>
       </ul>
 
       <p>
@@ -278,7 +278,6 @@ export default function PrivacyNl({ navigate }) {
         de Verenigde Staten. Uw fotobibliotheek en lokale reisdatabase worden in het kader van deze diensten niet geüpload naar ons of naar
         RevenueCat.
       </p>
-      {/* 审校：§4.2 英文源只写了瑞士→美国的传输机制（Swiss–U.S. DPF、瑞士化的标准合同条款），没有写 EU/EEA→美国传输依据（EU-U.S. Data Privacy Framework 或 AVG 第 46 条标准合同条款）。对荷兰 / 比利时读者这是实质缺口（AVG 第 13(1)(f) 条要求说明传输保障）。按要求未自行补写，请法务判断是否需要先改英文源。 */}
       <p>
         Wanneer Sentry-diagnostiek is ingeschakeld, worden rapporten opgeslagen in de Verenigde Staten. Met Sentry
         verbonden ondernemingen voor dienstverlening en technische ondersteuning kunnen relevante informatie ook verwerken in Oostenrijk,
@@ -297,6 +296,32 @@ export default function PrivacyNl({ navigate }) {
         <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">verwerkersovereenkomst (data-processing addendum) van RevenueCat</a>.
         Deze regelingen betekenen niet dat elke verwerkingslocatie onder het Amerikaanse kader valt
         of dat Vertex Horizon Inc. zelf gecertificeerd is.
+      </p>
+      {/* 审校：§4.2 EU/EEA、英国到美国传输段为 2026-12-20 英文源新增，机翻待审。 */}
+      <p>
+        Waar de gegevensbeschermingswetgeving van de EU/EER of het Verenigd Koninkrijk van toepassing is, gelden
+        voor doorgiften aan ontvangers in de Verenigde Staten de volgende waarborgen. Gedekte doorgiften aan{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (voor Firebase en Google Analytics) en aan{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5869" target="_blank" rel="noreferrer">Functional Software, Inc. (Sentry)</a> berusten op het
+        EU–U.S. Data Privacy Framework (het EU-Amerikaanse kader voor gegevensbescherming) en, voor gegevens uit het
+        Verenigd Koninkrijk, op de Britse uitbreiding daarvan (UK Extension). Hun verwerkersovereenkomsten met ons
+        bevatten de modelcontractbepalingen van de Europese Commissie, voor gegevens uit het Verenigd Koninkrijk
+        aangevuld met het Britse addendum inzake internationale gegevensdoorgifte (UK International Data Transfer
+        Addendum), als terugvaloptie wanneer dat kader een doorgifte niet dekt.
+        Gedekte doorgiften aan{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> voor het downloaden van openbare kaartbestanden berusten op
+        hetzelfde kader en de Britse uitbreiding daarvan. RevenueCat, Inc. neemt niet deel aan het kader; op
+        doorgiften vanuit de EU/EER aan RevenueCat zijn de modelcontractbepalingen van de Europese Commissie van
+        toepassing, en op doorgiften vanuit het Verenigd Koninkrijk het Britse addendum (UK Addendum) bij die
+        bepalingen, zoals opgenomen in de{' '}
+        <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">verwerkersovereenkomst (data-processing addendum) van RevenueCat</a>.
+        Volgens het{' '}
+        <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noreferrer">privacybeleid van Apple</a> is Apple Distribution International Limited in Ierland
+        verwerkingsverantwoordelijke voor persoonsgegevens van personen in de EER, het Verenigd Koninkrijk en
+        Zwitserland, en vallen de internationale doorgiften van Apple onder modelcontractbepalingen. Deze regelingen
+        betekenen niet dat Vertex Horizon Inc. zelf gecertificeerd is onder het Data Privacy Framework. Uw
+        fotobibliotheek, lokale reisdatabase en de verwerking door Foundation Models op het apparaat maken geen deel
+        uit van deze doorgiften.
       </p>
       <p>
         Bij Google-diensten is Google LLC in de Verenigde Staten betrokken en kan verwerking plaatsvinden in andere
@@ -335,7 +360,7 @@ export default function PrivacyNl({ navigate }) {
       <p>
         Mapvoy biedt abonnementsproducten aan (‘Mapvoy Pro’). Abonnementstransacties worden afgehandeld door Apple.
         RevenueCat verwerkt de transactiegeschiedenis, de abonnementsstatus en de app-identificatoren die in §2.4 zijn beschreven.
-        Wij zien uw Apple ID, betaalmethode of factuuradres niet.
+        Wij zien uw Apple Account, betaalmethode of factuuradres niet.
       </p>
       <p>Zo beheert u uw abonnement of zegt u het op:</p>
       <ol>

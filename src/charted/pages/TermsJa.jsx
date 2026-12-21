@@ -5,7 +5,7 @@ import { SUPPORT_EMAIL } from '../config.js'
 import { LegalDraftNotice, LegalLanguageLinks } from './LegalTranslation.jsx'
 
 /**
- * 待法务审校，未生效：日语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）。
+ * 待法务审校，未生效：日语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）；2026-12-20 按英文源修订同步：§4.2 EU/EEA、英国传输依据，条款版本号与菜单路径，Apple Account。
  *
  * 发布条件：日本法务审校通过、删除下方 LegalDraftNotice、routeMetadata 里本页 draft 改为 false 之后才算发布。
  * 英文 Terms.jsx 是事实与义务的权威来源；本页只做逐句翻译，不增删、不按日本法「本地化」法律内容
@@ -20,7 +20,7 @@ export default function TermsJa({ navigate }) {
       <header>
         <h1>利用規約</h1>
         <div className="c-doc-meta">
-          <span><strong>最終更新日：</strong>2026年11月2日</span>
+          <span><strong>最終更新日：</strong>2026年12月20日</span>
           <span><strong>発効日：</strong>2026年10月1日</span>
         </div>
       </header>
@@ -102,7 +102,7 @@ export default function TermsJa({ navigate }) {
 
       <h2>3. Mapvoy Pro の購入</h2>
       <p>
-        月額プランと年額プランは自動更新サブスクリプションです。バージョン1.1.1は、App Store から返された価格を
+        月額プランと年額プランは自動更新サブスクリプションです。Mapvoy は、App Store から返された価格を
         お客様のストアフロントの通貨で表示し、価格を取得できない場合に固定の
         米ドル価格で代替することはありません。Apple の購入確認画面には、
         適用される金額、請求期間、オファーが表示されます。年額を12で割った金額は
@@ -130,9 +130,9 @@ export default function TermsJa({ navigate }) {
       </p>
 
       <h2>4. 管理、キャンセル、復元、返金の請求</h2>
-      {/* 审校：§4「Your Mapvoy Pro」「Manage or Cancel Subscription」是 1.1.1 版 App 的菜单名，当前 App 日语字符串表中查不到对应译文（现有最接近的是「サブスクリプションを管理」），按规则保留英文原名。iPhone 系统设置路径按 Apple 日语 iOS 说法写为「設定」→ ユーザ名 →「サブスクリプション」。 */}
+      {/* 审校：§4 iPhone 系统设置路径按 Apple 日语 iOS 说法写为「設定」→ ユーザ名 →「サブスクリプション」。 */}
       <p>
-        バージョン1.1.1では、「設定」→「プロフィール」→「Your Mapvoy Pro」→「Manage or Cancel Subscription」
+        本アプリで「設定」→「Mapvoy Pro」→「サブスクリプションを管理」
         を開くと、Apple の管理画面が直接開きます。また、iPhone の「設定」→ ユーザ名
         →「サブスクリプション」→「Mapvoy」を開き、Apple のキャンセル手順に従うこともできます。購入時に使用した
         Apple アカウントをご使用ください。アクセスが終了する時期は Apple が表示し、オファーや
@@ -209,7 +209,7 @@ export default function TermsJa({ navigate }) {
         代表者：Guikai Huang（President and Chief Executive Officer）。
       </p>
       <p>
-        本アプリの「設定」→「概要」→「サードパーティ通知」で、同梱されているコンポーネントとリソースの
+        本アプリの「設定」→「情報と法的事項」→「サードパーティ通知」で、同梱されているコンポーネントとリソースの
         ライセンスおよび帰属表示をご確認いただけます。これらのリソースを使用していることは、その作成者による
         推奨を意味するものではありません。
       </p>

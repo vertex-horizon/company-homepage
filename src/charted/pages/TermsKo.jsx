@@ -5,7 +5,7 @@ import { SUPPORT_EMAIL } from '../config.js'
 import { LegalDraftNotice, LegalLanguageLinks } from './LegalTranslation.jsx'
 
 /**
- * 待法务审校，未生效：韩语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）。
+ * 待法务审校，未生效：韩语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）；2026-12-20 按英文源修订同步：§4.2 EU/EEA、英国传输依据，条款版本号与菜单路径，Apple Account。
  *
  * 发布条件：韩国法务审校通过、删除本页的 LegalDraftNotice、routeMetadata.js 里 termsKo 的 draft 改为 false，
  * 三者都完成后才算发布。英文 Terms.jsx 是事实与义务的权威来源；本页只是它的译本，不增删、不改写法律实质，
@@ -20,7 +20,7 @@ export default function TermsKo({ navigate }) {
       <header>
         <h1>이용약관</h1>
         <div className="c-doc-meta">
-          <span><strong>최종 업데이트:</strong> 2026년 11월 2일</span>
+          <span><strong>최종 업데이트:</strong> 2026년 12월 20일</span>
           <span><strong>시행일:</strong> 2026년 10월 1일</span>
         </div>
       </header>
@@ -104,7 +104,7 @@ export default function TermsKo({ navigate }) {
       <h2>3. Mapvoy Pro 구입</h2>
       {/* 审校：§3——「offer」（introductory / gift offer）统一译「오퍼」，沿用 Apple 韩语开发者与 App Store 用语（구독 오퍼、오퍼 코드）；「free introductory trial」译「무료 체험」。韩国 전자상거래법 与 公平交易委员会订阅指引对免费体验转付费的告知另有要求，英文未涉及，照译未补。 */}
       <p>
-        월간 및 연간 플랜은 자동 갱신 구독입니다. 버전 1.1.1은 App Store가 반환한 가격을
+        월간 및 연간 플랜은 자동 갱신 구독입니다. Mapvoy는 App Store가 반환한 가격을
         이용자의 스토어프런트 통화로 표시하며, 가격 정보를 사용할 수 없을 때 고정된
         미국 달러 가격으로 대체하지 않습니다. Apple의 구입 확인 화면에 적용되는 금액, 청구 주기,
         오퍼가 표시됩니다. 연간 금액을 12로 나눈 값은 비교용일 뿐이며, 연간 구독은
@@ -131,9 +131,9 @@ export default function TermsKo({ navigate }) {
       </p>
 
       <h2>4. 관리, 취소, 복원 또는 환불 요청</h2>
-      {/* 审校：§4——App 内路径中「Your Mapvoy Pro」「Manage or Cancel Subscription」在当前 App 韩语界面词库中查不到（现行界面为「Mapvoy Pro」「구독 관리」，且原文针对的是 1.1.1 版界面），按规则保留英文原名并加引号；「Settings → Profile」取韩语界面「설정 → 프로필」。iOS 系统路径按韩语 iOS 官方叫法译「iPhone 설정 → 사용자 이름 → 구독」。Apple 支持链接改为韩国区路径 support.apple.com/ko-kr/118428、ko-kr/118223。「statutory withdrawal」译「법정 청약철회」，对应韩国 전자상거래법 的「청약철회」用语；「cancellation」译「해지」。 */}
+      {/* 审校：§4——iOS 系统路径按韩语 iOS 官方叫法译「iPhone 설정 → 사용자 이름 → 구독」。Apple 支持链接改为韩国区路径 support.apple.com/ko-kr/118428、ko-kr/118223。「statutory withdrawal」译「법정 청약철회」，对应韩国 전자상거래법 的「청약철회」用语；「cancellation」译「해지」。 */}
       <p>
-        버전 1.1.1에서는 ‘설정 → 프로필 → “Your Mapvoy Pro” → “Manage or Cancel Subscription”’을 열면
+        앱에서 ‘설정 → Mapvoy Pro → 구독 관리’를 열면
         Apple의 관리 화면이 바로 열립니다. 또한 ‘iPhone 설정 → 사용자
         이름 → 구독 → Mapvoy’를 열고 Apple의 취소 안내를 따를 수도 있습니다. 구입에 사용한
         Apple 계정을 사용하십시오. 이용 종료 시점은 Apple이 표시하며 오퍼와 지역에 따라
@@ -212,7 +212,7 @@ export default function TermsKo({ navigate }) {
         대표자: Guikai Huang, 사장 겸 최고경영자(President and Chief Executive Officer).
       </p>
       <p>
-        포함된 구성요소 및 리소스의 라이선스와 저작자 표시는 앱의 ‘설정 → 정보 → 타사 고지 사항’을
+        포함된 구성요소 및 리소스의 라이선스와 저작자 표시는 앱의 ‘설정 → 정보 및 법률 고지 → 타사 고지 사항’을
         참조하십시오. 해당 리소스를 사용한다고 해서 그 제작자가 이를 지지하거나 추천한다는 의미는
         아닙니다.
       </p>

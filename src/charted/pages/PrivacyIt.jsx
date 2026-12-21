@@ -6,7 +6,7 @@ import { SUPPORT_EMAIL } from '../config.js'
 import { LegalDraftNotice, LegalLanguageLinks } from './LegalTranslation.jsx'
 
 /**
- * 待法务审校，未生效：意大利语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）。
+ * 待法务审校，未生效：意大利语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）；2026-12-20 按英文源修订同步：§4.2 EU/EEA、英国传输依据，条款版本号与菜单路径，Apple Account。
  *
  * 发布条件：当地法律审校通过、删除下方 LegalDraftNotice、routeMetadata 里本页 draft 改为 false 之后才算发布；
  * 在此之前本页只是草稿，不构成对用户的告知。
@@ -20,7 +20,7 @@ export default function PrivacyIt({ navigate }) {
       <header>
         <h1>Informativa sulla privacy</h1>
         <div className="c-doc-meta">
-          <span><strong>Ultimo aggiornamento:</strong> 2 novembre 2026</span>
+          <span><strong>Ultimo aggiornamento:</strong> 20 dicembre 2026</span>
           <span><strong>Data di entrata in vigore:</strong> 1° ottobre 2026</span>
         </div>
       </header>
@@ -49,7 +49,7 @@ export default function PrivacyIt({ navigate }) {
         ne deteniamo copie remote. I servizi Apple
         trattano le richieste di mappe e indirizzi. Utilizziamo Apple e RevenueCat per gli acquisti, Firebase e
         Sentry per la diagnostica, nonché l’analisi di utilizzo facoltativa. Questi servizi ricevono identificativi
-        tecnici e le informazioni descritte di seguito. Non riceviamo il Suo ID Apple né i Suoi dati di pagamento.
+        tecnici e le informazioni descritte di seguito. Non riceviamo il Suo Account Apple né i Suoi dati di pagamento.
       </div>
 
       <h2>1. Informazioni trattate sul dispositivo</h2>
@@ -123,7 +123,7 @@ export default function PrivacyIt({ navigate }) {
       <ul>
         <li><strong>Cosa:</strong> Apple elabora i pagamenti. RevenueCat riceve la cronologia degli acquisti/delle transazioni e lo stato dell’abbonamento, nonché un ID utente dell’app persistente generato casualmente, utilizzato anche come app account token di StoreKit. La versione 1.1 invia inoltre attributi dell’abbonato relativi alla variante di build, all’area geografica generica e alla coorte diagnostica; le versioni che contengono l’aggiornamento sulla privacy rimuovono questi attributi dell’abbonato definiti da Mapvoy. RevenueCat e gli SDK di Apple possono comunque ricevere le normali informazioni sull’app, sul dispositivo, sullo storefront/paese e sulla connessione necessarie al funzionamento dei loro servizi.</li>
         <li><strong>Perché:</strong> convalida degli acquisti, ripristino degli acquisti, gestione degli abbonamenti e analisi degli abbonamenti.</li>
-        <li><strong>Controllo:</strong> i servizi di acquisto funzionano separatamente dall’interruttore facoltativo dell’analisi di utilizzo. Non riceviamo il Suo ID Apple, i dati della Sua carta di pagamento né il Suo indirizzo di fatturazione.</li>
+        <li><strong>Controllo:</strong> i servizi di acquisto funzionano separatamente dall’interruttore facoltativo dell’analisi di utilizzo. Non riceviamo il Suo Account Apple, i dati della Sua carta di pagamento né il Suo indirizzo di fatturazione.</li>
       </ul>
 
       <p>
@@ -296,6 +296,30 @@ export default function PrivacyIt({ navigate }) {
         Questi accordi non significano che ogni luogo di trattamento sia coperto dal quadro statunitense
         né che Vertex Horizon Inc. sia essa stessa certificata.
       </p>
+      {/* 审校：§4.2 EU/EEA、英国到美国传输段为 2026-12-20 英文源新增，机翻待审。 */}
+      <p>
+        Ove si applichi la normativa sulla protezione dei dati dell’UE/SEE o del Regno Unito, i trasferimenti verso
+        destinatari negli Stati Uniti si avvalgono delle seguenti garanzie. I trasferimenti coperti verso{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (per Firebase e Google Analytics) e verso{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5869" target="_blank" rel="noreferrer">Functional Software, Inc. (Sentry)</a> si basano
+        sull’EU–U.S. Data Privacy Framework (quadro UE-USA per la protezione dei dati) e, per i dati del Regno Unito, sulla relativa
+        UK Extension (estensione al Regno Unito). Le condizioni sul trattamento dei dati che tali fornitori hanno concluso con noi
+        includono le clausole contrattuali tipo della Commissione europea, integrate per i dati del Regno Unito dall’UK International
+        Data Transfer Addendum (addendum del Regno Unito sui trasferimenti internazionali di dati), come soluzione di riserva quando
+        tale quadro non si applica a un trasferimento. I trasferimenti coperti verso{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> per il download di file cartografici pubblici si basano sullo stesso
+        quadro e sulla relativa UK Extension. RevenueCat, Inc. non partecipa a tale quadro; i trasferimenti dall’UE/SEE verso
+        RevenueCat sono soggetti alle clausole contrattuali tipo della Commissione europea e i trasferimenti dal Regno Unito
+        all’UK Addendum a tali clausole, incorporati
+        nell’<a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">addendum sul trattamento dei dati di RevenueCat</a>.
+        Secondo
+        l’<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noreferrer">Informativa sulla privacy di Apple</a>, i dati personali delle persone nel SEE, nel Regno Unito
+        e in Svizzera sono controllati da Apple Distribution International Limited, in Irlanda, e i trasferimenti
+        internazionali di Apple sono disciplinati da clausole contrattuali tipo. Questi accordi non significano
+        che Vertex Horizon Inc. sia essa stessa certificata ai sensi del Data Privacy Framework. La Sua libreria foto,
+        il Suo database locale dei viaggi e il trattamento sul dispositivo tramite Foundation Models non fanno parte di
+        questi trasferimenti.
+      </p>
       <p>
         I servizi Google coinvolgono Google LLC negli Stati Uniti e possono comportare trattamenti in altri
         paesi o territori. Google pubblica informazioni specifiche per servizio sulle{' '}
@@ -333,7 +357,7 @@ export default function PrivacyIt({ navigate }) {
       <p>
         Mapvoy offre prodotti in abbonamento («Mapvoy Pro»). Le transazioni degli abbonamenti sono gestite da Apple.
         RevenueCat tratta la cronologia delle transazioni, lo stato dell’abbonamento e gli identificativi dell’app descritti al §2.4.
-        Non vediamo il Suo ID Apple, il Suo metodo di pagamento né il Suo indirizzo di fatturazione.
+        Non vediamo il Suo Account Apple, il Suo metodo di pagamento né il Suo indirizzo di fatturazione.
       </p>
       <p>Per gestire o annullare l’abbonamento:</p>
       <ol>

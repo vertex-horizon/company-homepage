@@ -1,5 +1,5 @@
 /**
- * 待法务审校，未生效：巴西葡萄牙语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）。
+ * 待法务审校，未生效：巴西葡萄牙语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）；2026-12-20 按英文源修订同步：§4.2 EU/EEA、英国传输依据，条款版本号与菜单路径，Apple Account。
  *
  * 发布条件：巴西法律（LGPD / CDC / ECA Digital）审校通过、删除页面顶部的 LegalDraftNotice、
  * routeMetadata 里本页 draft 改为 false 之后才算发布；在此之前本页不生效。
@@ -22,7 +22,7 @@ export default function PrivacyPtBr({ navigate }) {
       <header>
         <h1>Política de Privacidade</h1>
         <div className="c-doc-meta">
-          <span><strong>Última atualização:</strong> 2 de novembro de 2026</span>
+          <span><strong>Última atualização:</strong> 20 de dezembro de 2026</span>
           <span><strong>Data de vigência:</strong> 1º de outubro de 2026</span>
         </div>
       </header>
@@ -37,7 +37,7 @@ export default function PrivacyPtBr({ navigate }) {
         Esta Política de Privacidade explica quais dados o Mapvoy coleta, como eles são usados
         e quais escolhas você tem.
       </p>
-      {/* 审校：版本说明 — 巴西葡语界面自 App 1.3.1 才提供；文中针对旧版 1.1 / 1.1.1 的菜单路径，用户在旧版里实际看到的是英文界面。本稿按要求统一使用现行巴西葡语界面名，是否需要对旧版路径另注英文原名，请法务/产品确认。 */}
+      {/* 审校：版本说明 — 巴西葡语界面自 App 1.3.1 才提供；文中针对旧版 1.1 的菜单路径，用户在旧版里实际看到的是英文界面。本稿按要求统一使用现行巴西葡语界面名，是否需要对旧版路径另注英文原名，请法务/产品确认。 */}
       <p>
         <strong>Nota sobre versões:</strong> Diferentes versões instaladas podem ter controles de privacidade e padrões de compartilhamento diferentes.
         As descrições de funcionamento abaixo distinguem a versão legada 1.1 das versões que contêm a atualização de privacidade.
@@ -51,7 +51,7 @@ export default function PrivacyPtBr({ navigate }) {
         mantemos cópias remotas deles. Os serviços da Apple
         processam solicitações de mapas e endereços. Usamos a Apple e a RevenueCat para compras, o Firebase e
         o Sentry para diagnósticos e para a análise de uso opcional. Esses serviços recebem identificadores
-        técnicos e as informações descritas abaixo. Não recebemos seu ID Apple nem seus dados de pagamento.
+        técnicos e as informações descritas abaixo. Não recebemos sua Conta Apple nem seus dados de pagamento.
       </div>
 
       <h2>1. Informações que tratamos no dispositivo</h2>
@@ -124,7 +124,7 @@ export default function PrivacyPtBr({ navigate }) {
       <ul>
         <li><strong>O quê:</strong> A Apple processa os pagamentos. A RevenueCat recebe o histórico de compras/transações e o status da assinatura, além de um ID de usuário do app persistente e gerado aleatoriamente, também usado como token de conta do app no StoreKit (app account token). A versão 1.1 também envia atributos de assinante de variante de build, região ampla e coorte de diagnóstico; as versões que contêm a atualização de privacidade removem esses atributos de assinante definidos pelo Mapvoy. Os SDKs da RevenueCat e da Apple ainda podem receber informações comuns do app, do dispositivo, da loja/país e da conexão necessárias para operar seus serviços.</li>
         <li><strong>Por quê:</strong> Validação de compras, restauração de compras, gerenciamento de assinaturas e análise de assinaturas.</li>
-        <li><strong>Controle:</strong> Os serviços de compra funcionam separadamente da opção de análise de uso opcional. Não recebemos seu ID Apple, os dados do seu cartão de pagamento nem seu endereço de cobrança.</li>
+        <li><strong>Controle:</strong> Os serviços de compra funcionam separadamente da opção de análise de uso opcional. Não recebemos sua Conta Apple, os dados do seu cartão de pagamento nem seu endereço de cobrança.</li>
       </ul>
 
       <p>
@@ -286,7 +286,7 @@ export default function PrivacyPtBr({ navigate }) {
         Nosso contrato de tratamento de dados com o Sentry inclui cláusulas contratuais-padrão adaptadas à legislação
         suíça como alternativa quando essa estrutura não abrange uma transferência.
       </p>
-      {/* 审校：§4.2 原文的跨境传输保障只覆盖瑞士（Swiss–U.S. DPF、瑞士化 SCC）。LGPD art. 33 及 ANPD Resolução CD/ANPD nº 19/2024（标准合同条款）对从巴西向境外传输另有机制要求，本稿未提及巴西的传输依据；是否需要补写属法务决定，本稿不新增。§4.4（单独的 JSON 段落）同样涉及巴西用户的境外传输告知，请一并审阅。 */}
+      {/* 审校：§4.2 原文的跨境传输保障只覆盖瑞士（Swiss–U.S. DPF、瑞士化 SCC）与 EU/EEA、英国（2026-12-20 新增段）。LGPD art. 33 及 ANPD Resolução CD/ANPD nº 19/2024（标准合同条款）对从巴西向境外传输另有机制要求，本稿未提及巴西的传输依据；是否需要补写属法务决定，本稿不新增。§4.4（单独的 JSON 段落）同样涉及巴西用户的境外传输告知，请一并审阅。 */}
       <p>
         As transferências abrangidas da Suíça para a{' '}
         <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> e a{' '}
@@ -296,6 +296,30 @@ export default function PrivacyPtBr({ navigate }) {
         <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">aditivo de tratamento de dados da RevenueCat</a>.
         Esses mecanismos não significam que todos os locais de tratamento estejam abrangidos pela estrutura dos EUA
         nem que a própria Vertex Horizon Inc. seja certificada.
+      </p>
+      {/* 审校：§4.2 EU/EEA、英国到美国传输段为 2026-12-20 英文源新增，机翻待审。 */}
+      <p>
+        Quando se aplicar a legislação de proteção de dados da UE/do EEE ou do Reino Unido, as transferências para
+        destinatários nos Estados Unidos adotam as salvaguardas a seguir. As transferências abrangidas para a{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (para o Firebase e o Google Analytics) e para a{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5869" target="_blank" rel="noreferrer">Functional Software, Inc. (Sentry)</a> se baseiam no
+        EU–U.S. Data Privacy Framework (Estrutura de Privacidade de Dados UE–EUA) e, para dados do Reino Unido, na sua
+        UK Extension (extensão para o Reino Unido). Os termos de tratamento de dados firmados por esses fornecedores
+        conosco incluem as cláusulas contratuais-padrão da Comissão Europeia, complementadas, para dados do Reino Unido,
+        pelo UK International Data Transfer Addendum (aditivo do Reino Unido para transferências internacionais de dados),
+        como alternativa quando essa estrutura não se aplicar a uma transferência. As transferências abrangidas para a{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> para o download de arquivos de mapas públicos se baseiam na mesma
+        estrutura e na sua UK Extension. A RevenueCat, Inc. não participa dessa estrutura; as transferências da UE/do EEE
+        para a RevenueCat estão sujeitas às cláusulas contratuais-padrão da Comissão Europeia, e as transferências do
+        Reino Unido, ao UK Addendum (aditivo do Reino Unido) a essas cláusulas, incorporados ao{' '}
+        <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">aditivo de tratamento de dados da RevenueCat</a>.
+        De acordo com a{' '}
+        <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noreferrer">Política de Privacidade da Apple</a>, os dados pessoais de pessoas no EEE, no Reino Unido e
+        na Suíça são controlados pela Apple Distribution International Limited, na Irlanda, e as transferências
+        internacionais da Apple são regidas por cláusulas contratuais-padrão. Esses mecanismos não significam que a
+        própria Vertex Horizon Inc. seja certificada no âmbito do Data Privacy Framework. Sua fototeca, seu banco de
+        dados local de viagens e o tratamento no dispositivo pelos Foundation Models não fazem parte dessas
+        transferências.
       </p>
       <p>
         Os serviços do Google envolvem a Google LLC nos Estados Unidos e podem envolver tratamento em outros
@@ -334,7 +358,7 @@ export default function PrivacyPtBr({ navigate }) {
       <p>
         O Mapvoy oferece produtos de assinatura (“Mapvoy Pro”). As transações de assinatura são processadas pela Apple.
         A RevenueCat trata o histórico de transações, o status da assinatura e os identificadores do app descritos em §2.4.
-        Não vemos seu ID Apple, sua forma de pagamento nem seu endereço de cobrança.
+        Não vemos sua Conta Apple, sua forma de pagamento nem seu endereço de cobrança.
       </p>
       <p>Para gerenciar ou cancelar sua assinatura:</p>
       <ol>

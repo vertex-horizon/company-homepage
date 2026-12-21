@@ -5,7 +5,7 @@ import { SUPPORT_EMAIL } from '../config.js'
 import { LegalDraftNotice, LegalLanguageLinks } from './LegalTranslation.jsx'
 
 /**
- * 待法务审校，未生效：西班牙语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）。
+ * 待法务审校，未生效：西班牙语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）；2026-12-20 按英文源修订同步：§4.2 EU/EEA、英国传输依据，条款版本号与菜单路径，Apple Account。
  *
  * 发布条件：当地法务审校通过、删除页面顶部的 LegalDraftNotice、并把 routeMetadata 里本页的 draft 改为 false 之后才算发布。
  * 英文版是事实与义务的权威来源；本页只是它的译本，不增删、不改写法律实质，也不按目标国家补充本地条款
@@ -20,7 +20,7 @@ export default function TermsEs({ navigate }) {
       <header>
         <h1>Condiciones de uso</h1>
         <div className="c-doc-meta">
-          <span><strong>Última actualización:</strong> 2 de noviembre de 2026</span>
+          <span><strong>Última actualización:</strong> 20 de diciembre de 2026</span>
           <span><strong>Fecha de entrada en vigor:</strong> 1 de octubre de 2026</span>
         </div>
       </header>
@@ -105,7 +105,7 @@ export default function TermsEs({ navigate }) {
       <h2>3. Compras de Mapvoy Pro</h2>
       {/* 审校：§3 —— “storefront” 译为 «tienda» （App Store 所在国家 / 地区的店面）；“offer code / gift offer code” 译为 «código de oferta de regalo»，“redemption” 译为 «canje»。 */}
       <p>
-        Los planes mensual y anual son suscripciones de renovación automática. La versión 1.1.1 muestra los precios
+        Los planes mensual y anual son suscripciones de renovación automática. Mapvoy muestra los precios
         devueltos por App Store en la moneda de su tienda, sin sustituirlos por un precio fijo
         en dólares estadounidenses cuando el precio no está disponible. La confirmación de compra de Apple muestra el
         importe, el periodo de facturación y la oferta aplicables. Un importe anual dividido entre doce es solo una
@@ -132,9 +132,9 @@ export default function TermsEs({ navigate }) {
       </p>
 
       <h2>4. Gestionar, cancelar, restaurar o solicitar un reembolso</h2>
-      {/* 审校：§4 —— App 菜单名 “Your Mapvoy Pro” 与 “Manage or Cancel Subscription” 在 App 西语字符串表中查不到（当前 App 的会员页标题为 «Mapvoy Pro»，按钮为 «Gestionar suscripción»），按规则保留英文原名并加引号。英文源这里描述的是 1.1.1 版界面，西语界面晚于该版本上线，请确认是否改为现行界面名。«Ajustes → Perfil» 中的 Ajustes 在 es-419 界面叫 «Configuración»；iOS 系统路径 «Ajustes del iPhone → su nombre → Suscripciones» 在拉美西语 iOS 中第一步同样叫 «Configuración»。“Apple Account” 用 Apple 西语官方叫法 «Cuenta de Apple»；“offloading” 译为 iOS 西语的 «desinstalar»（保留数据），与 «eliminar» 区分。 */}
+      {/* 审校：§4 —— App 菜单路径取 es 界面现行文案（Ajustes → Mapvoy Pro → Gestionar suscripción；§6 的 Ajustes → Acerca de y legal → Avisos de terceros 同理）；其中 Ajustes 在 es-419 界面叫 «Configuración»，其余菜单名两种变体相同；iOS 系统路径 «Ajustes del iPhone → su nombre → Suscripciones» 在拉美西语 iOS 中第一步同样叫 «Configuración»。“Apple Account” 用 Apple 西语官方叫法 «Cuenta de Apple»；“offloading” 译为 iOS 西语的 «desinstalar»（保留数据），与 «eliminar» 区分。 */}
       <p>
-        En la versión 1.1.1, abra Ajustes → Perfil → «Your Mapvoy Pro» → «Manage or Cancel Subscription»
+        En la App, abra Ajustes → Mapvoy Pro → Gestionar suscripción
         para abrir directamente el panel de gestión de Apple. También puede abrir Ajustes del iPhone → su
         nombre → Suscripciones → Mapvoy y seguir las instrucciones de cancelación de Apple. Utilice la
         Cuenta de Apple asociada a la compra. El fin del acceso lo indica Apple y puede
@@ -215,7 +215,7 @@ export default function TermsEs({ navigate }) {
         Representada por Guikai Huang, presidente y director ejecutivo (President and Chief Executive Officer).
       </p>
       <p>
-        Consulte Ajustes → Acerca de → Avisos de terceros en la App para ver las licencias y las atribuciones de los componentes
+        Consulte Ajustes → Acerca de y legal → Avisos de terceros en la App para ver las licencias y las atribuciones de los componentes
         y recursos incluidos. El uso de esos recursos no implica el respaldo de sus
         creadores.
       </p>

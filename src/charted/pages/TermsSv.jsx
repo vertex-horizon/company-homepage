@@ -5,7 +5,7 @@ import { SUPPORT_EMAIL } from '../config.js'
 import { LegalDraftNotice, LegalLanguageLinks } from './LegalTranslation.jsx'
 
 /**
- * 待法务审校，未生效：瑞典语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）。
+ * 待法务审校，未生效：瑞典语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）；2026-12-20 按英文源修订同步：§4.2 EU/EEA、英国传输依据，条款版本号与菜单路径，Apple Account。
  *
  * 发布条件：当地懂法律的审校者审校通过、删除本页的 LegalDraftNotice、routeMetadata 里本页 draft 改为 false
  * 之后才算发布；在此之前本页只在 dev 预览可见。英文 Terms.jsx 是事实与义务的权威来源，
@@ -21,7 +21,7 @@ export default function TermsSv({ navigate }) {
       <header>
         <h1>Användarvillkor</h1>
         <div className="c-doc-meta">
-          <span><strong>Senast uppdaterad:</strong> 2 november 2026</span>
+          <span><strong>Senast uppdaterad:</strong> 20 december 2026</span>
           <span><strong>Gäller från:</strong> 1 oktober 2026</span>
         </div>
       </header>
@@ -104,9 +104,8 @@ export default function TermsSv({ navigate }) {
       </p>
 
       <h2>3. Köp av Mapvoy Pro</h2>
-      {/* 审校：§3 / §4 原文以 “Version 1.1.1” 描述价格显示与管理订阅路径，当前发布线是 App 1.3.0；照译未改。是否应改为不绑定具体版本号的表述，是英文源的问题，需先改英文再重译。 */}
       <p>
-        Månads- och årsplanerna är prenumerationer som förnyas automatiskt. Version 1.1.1 visar priser
+        Månads- och årsplanerna är prenumerationer som förnyas automatiskt. Mapvoy visar priser
         som App Store returnerar i din butiks valuta, utan att ersätta dem med ett fast
         pris i amerikanska dollar när prisuppgifter saknas. Apples köpbekräftelse visar
         tillämpligt belopp, faktureringsperiod och erbjudande. Ett årsbelopp delat med tolv är endast en
@@ -133,9 +132,9 @@ export default function TermsSv({ navigate }) {
       </p>
 
       <h2>4. Hantera, säga upp, återställa eller begära återbetalning</h2>
-      {/* 审校：§4 菜单路径。1.1.1 没有瑞典语界面，菜单显示英文，因此 Inställningar / Profil 后附英文原名；“Your Mapvoy Pro” 与 “Manage or Cancel Subscription” 在 App 瑞典语词条中查不到对应项，保留英文原名加引号。当前 App 中对应界面的瑞典语为页面标题 “Mapvoy Pro” 与按钮 “Hantera prenumeration”（英文 Manage Subscription），与英文源的 “Manage or Cancel Subscription” 也不一致，请一并确认。 */}
+      {/* 审校：§4 / §6 菜单路径按 App 当前瑞典语界面（Inställningar → Mapvoy Pro → Hantera prenumeration；Inställningar → Om och juridik → Tredjepartsinformation）。瑞典语界面从 1.3.x 才有，更早版本显示英文菜单名；是否附英文原名同隐私政策 §2.1 审校项，请审校决定。 */}
       <p>
-        I version 1.1.1 öppnar du Inställningar (Settings) → Profil (Profile) → ”Your Mapvoy Pro” → ”Manage or Cancel Subscription”
+        I appen öppnar du Inställningar → Mapvoy Pro → Hantera prenumeration
         för att öppna Apples hanteringspanel direkt. Du kan också öppna Inställningar på iPhone → ditt
         namn → Prenumerationer → Mapvoy och följa Apples instruktioner för uppsägning. Använd det
         Apple-konto som är kopplat till köpet. När åtkomsten upphör visas av Apple och kan
@@ -217,7 +216,7 @@ export default function TermsSv({ navigate }) {
         Företräds av Guikai Huang, President and Chief Executive Officer.
       </p>
       <p>
-        Se Inställningar → Om → Tredjepartsinformation i appen för licenser och upphovsangivelser för ingående
+        Se Inställningar → Om och juridik → Tredjepartsinformation i appen för licenser och upphovsangivelser för ingående
         komponenter och resurser. Att dessa resurser används innebär inte att deras upphovspersoner
         står bakom appen.
       </p>

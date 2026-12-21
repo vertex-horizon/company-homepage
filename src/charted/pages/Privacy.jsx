@@ -24,7 +24,7 @@ export default function Privacy({ navigate }) {
       <header>
         <h1>Privacy Policy</h1>
         <div className="c-doc-meta">
-          <span><strong>Last Updated:</strong> November 2, 2026</span>
+          <span><strong>Last Updated:</strong> December 20, 2026</span>
           <span><strong>Effective Date:</strong> October 1, 2026</span>
         </div>
       </header>
@@ -51,7 +51,7 @@ export default function Privacy({ navigate }) {
         hold remote copies of them. Apple services
         process map and address requests. We use Apple and RevenueCat for purchases, Firebase and
         Sentry for diagnostics, and optional usage analytics. These services receive technical
-        identifiers and the information described below. We do not receive your Apple ID or payment details.
+        identifiers and the information described below. We do not receive your Apple Account or payment details.
       </div>
 
       <h2>1. Information We Process On-Device</h2>
@@ -123,7 +123,7 @@ export default function Privacy({ navigate }) {
       <ul>
         <li><strong>What:</strong> Apple processes payments. RevenueCat receives purchase/transaction history and subscription status, and a randomly generated persistent app user ID also used as the StoreKit app account token. Version 1.1 also sends build-variant, broad-region, and diagnostic-cohort subscriber attributes; versions containing the privacy update remove these Mapvoy-defined subscriber attributes. RevenueCat and Apple's SDKs may still receive ordinary app, device, storefront/country, and connection information needed to operate their services.</li>
         <li><strong>Why:</strong> Purchase validation, purchase restoration, subscription management, and subscription analytics.</li>
-        <li><strong>Control:</strong> Purchase services operate separately from the optional usage-analytics switch. We do not receive your Apple ID, payment-card details, or billing address.</li>
+        <li><strong>Control:</strong> Purchase services operate separately from the optional usage-analytics switch. We do not receive your Apple Account, payment-card details, or billing address.</li>
       </ul>
 
       <p>
@@ -294,6 +294,28 @@ export default function Privacy({ navigate }) {
         or that Vertex Horizon Inc. is itself certified.
       </p>
       <p>
+        Where EU/EEA or UK data-protection law applies, transfers to recipients in the United
+        States use the following safeguards. Covered transfers to{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (for Firebase and Google Analytics) and to{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5869" target="_blank" rel="noreferrer">Functional Software, Inc. (Sentry)</a> rely on the
+        EU–U.S. Data Privacy Framework and, for UK data, its UK Extension. Their data-processing terms
+        with us include the European Commission’s standard contractual clauses, with the UK International
+        Data Transfer Addendum for UK data, as a fallback when that framework does not apply to a transfer.
+        Covered transfers to{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> for public map-file downloads rely on the same
+        framework and its UK Extension. RevenueCat, Inc. does not participate in the framework; transfers
+        from the EU/EEA to RevenueCat are subject to the European Commission’s standard contractual clauses,
+        and transfers from the UK to the UK Addendum to those clauses, incorporated into{' '}
+        <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">RevenueCat’s data-processing addendum</a>.
+        According to{' '}
+        <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noreferrer">Apple’s Privacy Policy</a>, personal data of individuals in the EEA, the UK and
+        Switzerland is controlled by Apple Distribution International Limited in Ireland, and Apple’s
+        international transfers are governed by standard contractual clauses. These arrangements do not
+        mean that Vertex Horizon Inc. is itself certified under the Data Privacy Framework. Your photo
+        library, local trip database and on-device Foundation Models processing are not part of these
+        transfers.
+      </p>
+      <p>
         Google services involve Google LLC in the United States and may involve processing in other
         countries or territories. Google publishes service-specific information about{' '}
         <a href="https://business.safety.google/adssubprocessors/" target="_blank" rel="noreferrer">Analytics providers’ locations</a>,{' '}
@@ -330,7 +352,7 @@ export default function Privacy({ navigate }) {
       <p>
         Mapvoy offers subscription products ("Mapvoy Pro"). Subscription transactions are handled by Apple.
         RevenueCat processes the transaction history, subscription status, and app identifiers described in §2.4.
-        We do not see your Apple ID, payment method, or billing address.
+        We do not see your Apple Account, payment method, or billing address.
       </p>
       <p>To manage or cancel your subscription:</p>
       <ol>

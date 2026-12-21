@@ -5,7 +5,7 @@ import { SUPPORT_EMAIL } from '../config.js'
 import { LegalDraftNotice, LegalLanguageLinks } from './LegalTranslation.jsx'
 
 /**
- * 待法务审校，未生效：荷兰语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）。
+ * 待法务审校，未生效：荷兰语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）；2026-12-20 按英文源修订同步：§4.2 EU/EEA、英国传输依据，条款版本号与菜单路径，Apple Account。
  *
  * 发布条件：懂荷兰 / 比利时消费者法的审校者审校通过，删除页面顶部的 LegalDraftNotice，
  * 并把 routeMetadata.js 里本页的 draft 改为 false，之后才算发布。英文版是事实与义务的权威来源；
@@ -21,7 +21,7 @@ export default function TermsNl({ navigate }) {
       <header>
         <h1>Gebruiksvoorwaarden</h1>
         <div className="c-doc-meta">
-          <span><strong>Laatst bijgewerkt:</strong> 2 november 2026</span>
+          <span><strong>Laatst bijgewerkt:</strong> 20 december 2026</span>
           <span><strong>Ingangsdatum:</strong> 1 oktober 2026</span>
         </div>
       </header>
@@ -102,9 +102,8 @@ export default function TermsNl({ navigate }) {
       </p>
 
       <h2>3. Aankopen van Mapvoy Pro</h2>
-      {/* 审校：§3 / §4 英文源仍写 “Version 1.1.1”（当前发布线为 App 1.3.0），属英文源本身是否过时的问题，照译未改，请先核对英文源。 */}
       <p>
-        Maand- en jaarabonnementen zijn automatisch verlengbare abonnementen. Versie 1.1.1 toont de prijzen
+        Maand- en jaarabonnementen zijn automatisch verlengbare abonnementen. Mapvoy toont de prijzen
         die de App Store teruggeeft in de valuta van uw storefront (het land of de regio van uw App Store), zonder een vaste
         prijs in Amerikaanse dollars te tonen wanneer er geen prijsinformatie beschikbaar is. De aankoopbevestiging van Apple toont het
         toepasselijke bedrag, de factureringsperiode en de aanbieding. Een jaarbedrag gedeeld door twaalf dient alleen ter
@@ -131,9 +130,9 @@ export default function TermsNl({ navigate }) {
       </p>
 
       <h2>4. Beheren, opzeggen, herstellen of een terugbetaling aanvragen</h2>
-      {/* 审校：§4 App 菜单路径中 “Your Mapvoy Pro” 与 “Manage or Cancel Subscription” 在 App 现行荷兰语字符串目录里查不到（现行最接近的是 Mapvoy Pro 与 Beheer abonnement），按规则保留英文原名加引号；“Settings → Profile” 取 App 荷兰语界面 Instellingen → Profiel。iPhone 系统路径按荷兰语 iOS：Instellingen → uw naam → Abonnementen。Apple 帮助链接改为 nl-nl 区路径（比利时读者 Apple 也有 nl-be，内容相同）。 */}
+      {/* 审校：§4 / §6 App 菜单路径取 App 现行荷兰语界面（Instellingen → Mapvoy Pro → Beheer abonnement；Instellingen → Info en juridisch → Kennisgevingen van derden）。iPhone 系统路径按荷兰语 iOS：Instellingen → uw naam → Abonnementen。Apple 帮助链接改为 nl-nl 区路径（比利时读者 Apple 也有 nl-be，内容相同）。 */}
       <p>
-        Open in versie 1.1.1 Instellingen → Profiel → ‘Your Mapvoy Pro’ → ‘Manage or Cancel Subscription’
+        Open in de app Instellingen → Mapvoy Pro → Beheer abonnement
         om het beheerpaneel van Apple direct te openen. U kunt ook op uw iPhone Instellingen → uw
         naam → Abonnementen → Mapvoy openen en de opzeginstructies van Apple volgen. Gebruik het
         Apple Account dat aan de aankoop is gekoppeld. Wanneer de toegang eindigt, wordt door Apple getoond en kan
@@ -213,7 +212,7 @@ export default function TermsNl({ navigate }) {
         Vertegenwoordigd door Guikai Huang, President en Chief Executive Officer.
       </p>
       <p>
-        Zie Instellingen → Over → Kennisgevingen van derden in de app voor de licenties en naamsvermeldingen van meegeleverde onderdelen
+        Zie Instellingen → Info en juridisch → Kennisgevingen van derden in de app voor de licenties en naamsvermeldingen van meegeleverde onderdelen
         en bronnen. Het gebruik van die bronnen houdt geen goedkeuring door de makers ervan
         in.
       </p>

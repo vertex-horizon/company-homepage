@@ -1,5 +1,5 @@
 /**
- * 待法务审校，未生效：巴西葡萄牙语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）。
+ * 待法务审校，未生效：巴西葡萄牙语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）；2026-12-20 按英文源修订同步：§4.2 EU/EEA、英国传输依据，条款版本号与菜单路径，Apple Account。
  *
  * 发布条件：巴西法律（CDC / LGPD / ECA Digital）审校通过、删除页面顶部的 LegalDraftNotice、
  * routeMetadata 里本页 draft 改为 false 之后才算发布；在此之前本页不生效。
@@ -22,7 +22,7 @@ export default function TermsPtBr({ navigate }) {
       <header>
         <h1>Termos de Uso</h1>
         <div className="c-doc-meta">
-          <span><strong>Última atualização:</strong> 2 de novembro de 2026</span>
+          <span><strong>Última atualização:</strong> 20 de dezembro de 2026</span>
           <span><strong>Data de vigência:</strong> 1º de outubro de 2026</span>
         </div>
       </header>
@@ -39,7 +39,7 @@ export default function TermsPtBr({ navigate }) {
         Esta página é um aviso complementar, não uma licença de software separada nem um Custom EULA.
         Nada aqui remove direitos ou meios de reparação que a legislação aplicável não nos permita excluir.
       </p>
-      {/* 审校：版本说明 — 巴西葡语界面自 App 1.3.1 才提供；§4 中针对 1.1.1 的菜单路径，用户在该版本实际看到的是英文界面（见 §4 注释）。 */}
+      {/* 审校：版本说明 — 巴西葡语界面自 App 1.3.1 才提供；§4、§6 的 App 菜单路径取现行巴西葡语界面文案，1.3.1 之前的版本用户看到的是英文界面。 */}
       <p>
         <strong>Nota sobre versões:</strong> Os recursos e os controles de privacidade podem ser diferentes entre as versões instaladas. Consulte as
         informações referentes à versão do app instalada e a Política de Privacidade. A publicação destes termos não
@@ -107,7 +107,7 @@ export default function TermsPtBr({ navigate }) {
 
       <h2>3. Compras do Mapvoy Pro</h2>
       <p>
-        Os planos mensal e anual são assinaturas com renovação automática. A versão 1.1.1 exibe os preços
+        Os planos mensal e anual são assinaturas com renovação automática. O Mapvoy exibe os preços
         fornecidos pela App Store na moeda da sua loja, sem substituí-los por um preço fixo em dólares
         americanos quando o preço não está disponível. A confirmação de compra da Apple mostra o
         valor, o período de cobrança e a oferta aplicáveis. Um valor anual dividido por doze serve apenas para
@@ -135,9 +135,9 @@ export default function TermsPtBr({ navigate }) {
       </p>
 
       <h2>4. Gerenciar, cancelar, restaurar ou solicitar reembolso</h2>
-      {/* 审校：§4 1.1.1 的菜单路径 — 「Ajustes」「Perfil」取 App 现行巴西葡语文案；“Your Mapvoy Pro”“Manage or Cancel Subscription” 在 App 文案库中没有对应条目（现行界面为「Gerenciar assinatura」），按规则保留英文原名加引号。另：1.1.1 本身没有巴西葡语界面，该版本用户看到的全是英文。iOS 路径用 Apple 巴西葡语 iOS 叫法（Ajustes → [seu nome] → Assinaturas）。“Removing or offloading” 中 offloading 译为 iOS 功能名「Desinstalar App」。 */}
+      {/* 审校：§4 App 菜单路径取现行巴西葡语文案（Ajustes → Mapvoy Pro → Gerenciar assinatura）。iOS 路径用 Apple 巴西葡语 iOS 叫法（Ajustes → [seu nome] → Assinaturas）。“Removing or offloading” 中 offloading 译为 iOS 功能名「Desinstalar App」。 */}
       <p>
-        Na versão 1.1.1, abra Ajustes → Perfil → “Your Mapvoy Pro” → “Manage or Cancel Subscription”
+        No App, abra Ajustes → Mapvoy Pro → Gerenciar assinatura
         para abrir diretamente o painel de gerenciamento da Apple. Você também pode abrir o app Ajustes do iPhone → seu
         nome → Assinaturas → Mapvoy e seguir as instruções de cancelamento da Apple. Use a
         Conta Apple associada à compra. O término do acesso é exibido pela Apple e pode
@@ -218,7 +218,7 @@ export default function TermsPtBr({ navigate }) {
         Representada por Guikai Huang, presidente e diretor-executivo (President and Chief Executive Officer).
       </p>
       <p>
-        Consulte Ajustes → Sobre → Avisos de terceiros no App para ver as licenças e as atribuições dos componentes e recursos
+        Consulte Ajustes → Sobre e informações legais → Avisos de terceiros no App para ver as licenças e as atribuições dos componentes e recursos
         incluídos. O uso desses recursos não implica endosso por parte de seus
         criadores.
       </p>

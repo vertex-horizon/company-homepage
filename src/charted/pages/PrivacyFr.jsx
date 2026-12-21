@@ -26,7 +26,7 @@ export default function PrivacyFr({ navigate }) {
       <header>
         <h1>Politique de confidentialité</h1>
         <div className="c-doc-meta">
-          <span><strong>Dernière mise à jour :</strong> 2 novembre 2026</span>
+          <span><strong>Dernière mise à jour :</strong> 20 décembre 2026</span>
           <span><strong>Date d’entrée en vigueur :</strong> 1er octobre 2026</span>
         </div>
       </header>
@@ -53,7 +53,7 @@ export default function PrivacyFr({ navigate }) {
         services Apple traitent les requêtes de carte et d’adresse. Nous utilisons Apple et RevenueCat
         pour les achats, Firebase et Sentry pour les diagnostics et les analyses d’utilisation
         facultatives. Ces services reçoivent des identifiants techniques et les renseignements décrits
-        ci-dessous. Nous ne recevons pas votre identifiant Apple ni vos renseignements de paiement.
+        ci-dessous. Nous ne recevons pas votre compte Apple ni vos renseignements de paiement.
       </div>
 
       <h2>1. Renseignements traités sur votre appareil</h2>
@@ -114,7 +114,7 @@ export default function PrivacyFr({ navigate }) {
       <ul>
         <li><strong>Données :</strong> Apple traite les paiements. RevenueCat reçoit l’historique d’achats et de transactions, l’état de l’abonnement et un identifiant utilisateur persistant aléatoire également utilisé comme jeton de compte StoreKit. La version 1.1 transmet aussi des attributs d’abonné sur la variante de distribution, la région générale et la cohorte de diagnostic; les versions comprenant la mise à jour de confidentialité suppriment ces attributs définis par Mapvoy. Les trousses logicielles de RevenueCat et d’Apple peuvent toujours recevoir les renseignements usuels sur l’application, l’appareil, la boutique ou le pays et la connexion nécessaires à leurs services.</li>
         <li><strong>Finalité :</strong> validation et restauration des achats, gestion des abonnements et analyses des abonnements.</li>
-        <li><strong>Contrôle :</strong> les services d’achat fonctionnent séparément du réglage des analyses d’utilisation facultatives. Nous ne recevons pas votre identifiant Apple, vos détails de carte ni votre adresse de facturation.</li>
+        <li><strong>Contrôle :</strong> les services d’achat fonctionnent séparément du réglage des analyses d’utilisation facultatives. Nous ne recevons pas votre compte Apple, vos détails de carte ni votre adresse de facturation.</li>
       </ul>
       <p>
         Dans les versions antérieures à la mise à jour de synchronisation des achats à la demande,
@@ -227,6 +227,31 @@ export default function PrivacyFr({ navigate }) {
         américain ni que Vertex Horizon Inc. est elle-même certifiée.
       </p>
       <p>
+        Lorsque le droit de l’Union européenne/de l’EEE ou du Royaume-Uni en matière de protection des
+        données s’applique, les transferts vers des destinataires aux États-Unis reposent sur les garanties
+        suivantes. Les transferts couverts vers{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a> (pour Firebase et Google Analytics) et vers{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5869" target="_blank" rel="noreferrer">Functional Software, Inc. (Sentry)</a> reposent sur le
+        cadre de protection des données UE–États-Unis et, pour les données du Royaume-Uni, sur son extension
+        au Royaume-Uni. Les conditions de traitement des données que ces fournisseurs ont conclues avec nous
+        comprennent les clauses contractuelles types de la Commission européenne, complétées pour les données
+        du Royaume-Uni par l’avenant relatif aux transferts internationaux de données du Royaume-Uni, à titre
+        subsidiaire lorsque ce cadre ne s’applique pas à un transfert. Les transferts couverts vers{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> pour le téléchargement des fichiers cartographiques
+        publics reposent sur le même cadre et son extension au Royaume-Uni. RevenueCat, Inc. ne participe
+        pas à ce cadre; les transferts depuis l’UE/l’EEE vers RevenueCat sont soumis aux clauses contractuelles
+        types de la Commission européenne, et les transferts depuis le Royaume-Uni à l’avenant du Royaume-Uni
+        à ces clauses, intégrés à{' '}
+        <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">l’avenant de RevenueCat relatif au traitement des données</a>.
+        Selon la{' '}
+        <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noreferrer">politique de confidentialité d’Apple</a>, les données personnelles des personnes
+        situées dans l’EEE, au Royaume-Uni et en Suisse sont contrôlées par Apple Distribution International
+        Limited, en Irlande, et les transferts internationaux d’Apple sont régis par des clauses contractuelles
+        types. Ces dispositifs ne signifient pas que Vertex Horizon Inc. est elle-même certifiée au titre du
+        cadre de protection des données. Votre photothèque, votre base locale de voyages et le traitement
+        effectué sur l’appareil par les modèles Foundation Models ne font pas partie de ces transferts.
+      </p>
+      <p>
         Les services Google font intervenir Google LLC aux États-Unis et peuvent entraîner des
         traitements dans d’autres pays ou territoires. Google publie des informations propres à chaque
         service sur{' '}
@@ -265,7 +290,7 @@ export default function PrivacyFr({ navigate }) {
       <p>
         Mapvoy propose des abonnements (« Mapvoy Pro »). Apple traite les transactions. RevenueCat
         traite l’historique des transactions, l’état de l’abonnement et les identifiants décrits au §2.4.
-        Nous ne voyons pas votre identifiant Apple, votre moyen de paiement ni votre adresse de facturation.
+        Nous ne voyons pas votre compte Apple, votre moyen de paiement ni votre adresse de facturation.
       </p>
       <p>Pour gérer ou annuler votre abonnement :</p>
       <ol>

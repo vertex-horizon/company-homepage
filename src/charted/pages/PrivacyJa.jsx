@@ -6,7 +6,7 @@ import { SUPPORT_EMAIL } from '../config.js'
 import { LegalDraftNotice, LegalLanguageLinks } from './LegalTranslation.jsx'
 
 /**
- * 待法务审校，未生效：日语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）。
+ * 待法务审校，未生效：日语机翻稿，源为英文 Privacy.jsx / Terms.jsx（company-homepage b1cdbd0，2026-11-02 版）；2026-12-20 按英文源修订同步：§4.2 EU/EEA、英国传输依据，条款版本号与菜单路径，Apple Account。
  *
  * 发布条件：日本法务审校通过、删除下方 LegalDraftNotice、routeMetadata 里本页 draft 改为 false 之后才算发布。
  * 英文 Privacy.jsx 是事实与义务的权威来源；本页只做逐句翻译，不增删、不按日本法「本地化」法律内容
@@ -22,7 +22,7 @@ export default function PrivacyJa({ navigate }) {
       <header>
         <h1>プライバシーポリシー</h1>
         <div className="c-doc-meta">
-          <span><strong>最終更新日：</strong>2026年11月2日</span>
+          <span><strong>最終更新日：</strong>2026年12月20日</span>
           <span><strong>発効日：</strong>2026年10月1日</span>
         </div>
       </header>
@@ -51,7 +51,7 @@ export default function PrivacyJa({ navigate }) {
         それらのリモートコピーも保有していません。地図および住所のリクエストは
         Apple のサービスが処理します。当社は、購入には Apple と RevenueCat を、診断には Firebase と
         Sentry を利用し、また任意の使用状況分析を行います。これらのサービスは、技術的な
-        識別子および以下に記載する情報を受け取ります。当社がお客様の Apple ID や支払い情報を受け取ることはありません。
+        識別子および以下に記載する情報を受け取ります。当社がお客様の Apple アカウントや支払い情報を受け取ることはありません。
       </div>
 
       <h2>1. デバイス上で処理する情報</h2>
@@ -125,7 +125,7 @@ export default function PrivacyJa({ navigate }) {
       <ul>
         <li><strong>内容：</strong>支払いは Apple が処理します。RevenueCat は、購入・取引の履歴とサブスクリプションの状態、およびランダムに生成された永続的なアプリユーザー ID（StoreKit のアプリアカウントトークンとしても使用されます）を受け取ります。バージョン1.1は、ビルドの種類、大まかな地域、診断用コホートのサブスクライバー属性も送信しますが、プライバシー更新を含むバージョンでは、Mapvoy が定義したこれらのサブスクライバー属性は削除されています。RevenueCat および Apple の SDK は、引き続き、各サービスの運用に必要な通常のアプリ、デバイス、ストアフロント・国、および接続に関する情報を受け取る場合があります。</li>
         <li><strong>目的：</strong>購入の検証、購入の復元、サブスクリプションの管理、およびサブスクリプションの分析。</li>
-        <li><strong>管理：</strong>購入サービスは、任意の使用状況分析のスイッチとは別に動作します。当社がお客様の Apple ID、支払いカード情報、請求先住所を受け取ることはありません。</li>
+        <li><strong>管理：</strong>購入サービスは、任意の使用状況分析のスイッチとは別に動作します。当社がお客様の Apple アカウント、支払いカード情報、請求先住所を受け取ることはありません。</li>
       </ul>
 
       <p>
@@ -299,6 +299,29 @@ export default function PrivacyJa({ navigate }) {
         これらの措置は、すべての処理場所が米国のフレームワークの対象であることや、
         Vertex Horizon Inc. 自身が認証を受けていることを意味するものではありません。
       </p>
+      {/* 审校：§4.2 EU/EEA、英国到美国传输段为 2026-12-20 英文源新增，机翻待审。 */}
+      <p>
+        EU/EEA または英国のデータ保護法が適用される場合、米国の受領者への移転には以下の保護措置が用いられます。
+        対象となる移転のうち、{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5780" target="_blank" rel="noreferrer">Google LLC</a>（Firebase および Google Analytics 向け）および{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/5869" target="_blank" rel="noreferrer">Functional Software, Inc. (Sentry)</a> への移転は、
+        EU–U.S. Data Privacy Framework（EU・米国間データプライバシーフレームワーク）に基づき、英国のデータについてはその
+        UK Extension（英国拡張）に基づいています。これらの事業者と当社とのデータ処理条件には、当該フレームワークが移転に
+        適用されない場合の予備的措置として、欧州委員会の標準契約条項（英国のデータについては英国国際データ移転補遺
+        （UK International Data Transfer Addendum）を併用）が含まれています。
+        対象となる移転のうち、公開地図ファイルのダウンロードのための{' '}
+        <a href="https://www.dataprivacyframework.gov/participant/6408" target="_blank" rel="noreferrer">Backblaze, Inc.</a> への移転は、同じ
+        フレームワークおよびその UK Extension に基づいています。RevenueCat, Inc. は当該フレームワークに参加していません。
+        EU/EEA から RevenueCat への移転は欧州委員会の標準契約条項の対象となり、英国からの移転は当該条項に対する英国補遺
+        （UK Addendum）の対象となります。これらは{' '}
+        <a href="https://www.revenuecat.com/dpa" target="_blank" rel="noreferrer">RevenueCat のデータ処理補遺</a>に組み込まれています。
+        また、{' '}
+        <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noreferrer">Apple のプライバシーポリシー</a>によれば、EEA、英国およびスイスに所在する
+        個人の個人データの管理者はアイルランドの Apple Distribution International Limited であり、Apple の
+        国際移転は標準契約条項によって規律されています。これらの措置は、Vertex Horizon Inc. 自身が
+        Data Privacy Framework に基づく認証を受けていることを意味するものではありません。お客様の写真ライブラリ、
+        ローカルの旅行データベース、およびデバイス上の Foundation Models による処理は、これらの移転の対象ではありません。
+      </p>
       <p>
         Google のサービスには米国の Google LLC が関与し、その他の国または地域で処理が行われる場合があります。
         Google は、
@@ -336,7 +359,7 @@ export default function PrivacyJa({ navigate }) {
       <p>
         Mapvoy はサブスクリプション商品（「Mapvoy Pro」）を提供しています。サブスクリプションの取引は Apple が処理します。
         RevenueCat は、§2.4 に記載の取引履歴、サブスクリプションの状態、アプリ識別子を処理します。
-        当社がお客様の Apple ID、支払い方法、請求先住所を見ることはありません。
+        当社がお客様の Apple アカウント、支払い方法、請求先住所を見ることはありません。
       </p>
       <p>サブスクリプションを管理またはキャンセルするには：</p>
       <ol>
