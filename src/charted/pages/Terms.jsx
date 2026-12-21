@@ -1,6 +1,7 @@
 import { RegionalLinks } from './RegionalInfo.jsx'
 import { productPath } from '../config.js'
 import { NavLink } from '../ChartedApp.jsx'
+import { LegalLanguageLinks } from './LegalTranslation.jsx'
 import { SUPPORT_EMAIL } from '../config.js'
 
 /**
@@ -17,14 +18,14 @@ export default function Terms({ navigate }) {
       <header>
         <h1>Terms of Use</h1>
         <div className="c-doc-meta">
-          <span><strong>Last Updated:</strong> November 2, 2026</span>
+          <span><strong>Last Updated:</strong> December 20, 2026</span>
           <span><strong>Effective Date:</strong> October 1, 2026</span>
         </div>
       </header>
       <RegionalLinks navigate={navigate} />
       <p><strong>App name:</strong> Mapvoy. The provider is Vertex Horizon Inc.</p>
 
-      <p><NavLink to={productPath('/terms/fr')} navigate={navigate} hrefLang="fr-CA" lang="fr-CA">Français (Canada)</NavLink></p>
+      <LegalLanguageLinks group="terms" current="terms" navigate={navigate} />
       <p>
         Mapvoy is provided by <strong>Vertex Horizon Inc.</strong> These terms describe our App and
         its purchasing and support arrangements. Your license to the App is governed by Apple&apos;s{' '}
@@ -97,7 +98,7 @@ export default function Terms({ navigate }) {
 
       <h2>3. Mapvoy Pro Purchases</h2>
       <p>
-        Monthly and yearly plans are auto-renewable subscriptions. Version 1.1.1 displays prices
+        Monthly and yearly plans are auto-renewable subscriptions. Mapvoy displays prices
         returned by the App Store in your storefront&apos;s currency, without substituting a fixed
         US dollar price when pricing is unavailable. Apple&apos;s purchase confirmation shows the
         applicable amount, billing period, and offer. A yearly amount divided by twelve is a
@@ -125,7 +126,7 @@ export default function Terms({ navigate }) {
 
       <h2>4. Manage, Cancel, Restore, or Request a Refund</h2>
       <p>
-        In version 1.1.1, open Settings → Profile → Your Mapvoy Pro → Manage or Cancel Subscription
+        In the App, open Settings → Mapvoy Pro → Manage Subscription
         to open Apple&apos;s management panel directly. You can also open iPhone Settings → your
         name → Subscriptions → Mapvoy and follow Apple&apos;s cancellation instructions. Use the
         Apple Account associated with the purchase. The end of access is shown by Apple and may
@@ -203,7 +204,7 @@ export default function Terms({ navigate }) {
         Represented by Guikai Huang, President and Chief Executive Officer.
       </p>
       <p>
-        See Settings → About → Third-Party Notices in the App for included component and resource
+        See Settings → About &amp; Legal → Third-Party Notices in the App for included component and resource
         licenses and attribution. Use of those resources does not imply endorsement by their
         creators.
       </p>
