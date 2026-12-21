@@ -2,6 +2,7 @@ import OptionalTransferDetails from './OptionalTransferDetails.jsx'
 import { RegionalLinks } from './RegionalInfo.jsx'
 import { productPath } from '../config.js'
 import { NavLink } from '../ChartedApp.jsx'
+import { LegalLanguageLinks } from './LegalTranslation.jsx'
 import { SUPPORT_EMAIL } from '../config.js'
 
 /**
@@ -30,7 +31,7 @@ export default function Privacy({ navigate }) {
       <RegionalLinks navigate={navigate} />
       <p><strong>App name:</strong> Mapvoy. The provider is Vertex Horizon Inc.</p>
 
-      <p><NavLink to={productPath('/privacy/fr')} navigate={navigate} hrefLang="fr-CA" lang="fr-CA">Français (Canada)</NavLink></p>
+      <LegalLanguageLinks group="privacy" current="privacy" navigate={navigate} />
 
       <p>
         Mapvoy is built by <strong>Vertex Horizon Inc.</strong> ("we", "us", "our").

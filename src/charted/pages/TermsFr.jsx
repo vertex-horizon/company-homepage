@@ -1,6 +1,7 @@
 import { RegionalLinks } from './RegionalInfo.jsx'
 import { productPath } from '../config.js'
 import { NavLink } from '../ChartedApp.jsx'
+import { LegalLanguageLinks } from './LegalTranslation.jsx'
 import { SUPPORT_EMAIL } from '../config.js'
 
 // 与英文补充条款逐项对齐，软件许可继续由 Apple Standard EULA 规定。
@@ -18,7 +19,7 @@ export default function TermsFr({ navigate }) {
       </header>
       <RegionalLinks navigate={navigate} />
       <p><strong>Nom de l’application :</strong> Mapvoy. Le fournisseur est Vertex Horizon Inc.</p>
-      <p><NavLink to={productPath('/terms')} navigate={navigate} hrefLang="en" lang="en">English</NavLink></p>
+      <LegalLanguageLinks group="terms" current="termsFr" navigate={navigate} />
       <p><strong>Langue de l’application :</strong> les textes disponibles dépendent de la version installée et de la langue choisie dans iOS. Cette page fournit les conditions en français.</p>
       <p>
         Mapvoy est fournie par <strong>Vertex Horizon Inc.</strong> Ces conditions décrivent notre

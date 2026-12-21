@@ -2,6 +2,7 @@ import OptionalTransferDetails from './OptionalTransferDetails.jsx'
 import { RegionalLinks } from './RegionalInfo.jsx'
 import { productPath } from '../config.js'
 import { NavLink } from '../ChartedApp.jsx'
+import { LegalLanguageLinks } from './LegalTranslation.jsx'
 import { SUPPORT_EMAIL } from '../config.js'
 
 // 英文 Privacy.jsx 是事实与义务的权威来源；法语保留版本边界及尚未确认的事实边界。
@@ -31,7 +32,7 @@ export default function PrivacyFr({ navigate }) {
       </header>
       <RegionalLinks navigate={navigate} />
       <p><strong>Nom de l’application :</strong> Mapvoy. Le fournisseur est Vertex Horizon Inc.</p>
-      <p><NavLink to={productPath('/privacy')} navigate={navigate} hrefLang="en" lang="en">English</NavLink></p>
+      <LegalLanguageLinks group="privacy" current="privacyFr" navigate={navigate} />
       <p><strong>Langue de l’application :</strong> les textes disponibles dépendent de la version installée et de la langue choisie dans iOS. Cette page fournit les renseignements de confidentialité en français.</p>
       <p>
         Mapvoy est créée par <strong>Vertex Horizon Inc.</strong> (« nous », « notre », « nos »).

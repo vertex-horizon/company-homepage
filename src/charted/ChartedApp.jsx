@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, useCallback } from 'react'
 import './ChartedApp.css'
 
 import Home from './pages/Home.jsx'
@@ -13,6 +13,22 @@ import { APP_STORE_URL, SUPPORT_EMAIL, PARENT_SITE, PRODUCT_ORIGIN, productPath 
 import { CHARTED_ROUTE_META, routeLanguageAlternates } from './routeMetadata.js'
 
 /** Mapvoy product site. Public routes are rooted at mapvoy.app. */
+
+// 法务页译本：路由键 → 页面组件（路由元数据见 routeMetadata.js 的 LEGAL_TRANSLATIONS）。
+// 英法两页随主包加载；其他语言按需加载，每种语言一个独立 chunk，不拖大主包。草稿路由在生产构建中不存在，
+// 对应 chunk 虽然产出但不会被任何页面请求。
+const LEGAL_PAGES = {
+  privacy: Privacy, terms: Terms, privacyFr: PrivacyFr, termsFr: TermsFr,
+  privacyDe: lazy(() => import('./pages/PrivacyDe.jsx')), termsDe: lazy(() => import('./pages/TermsDe.jsx')),
+  privacyJa: lazy(() => import('./pages/PrivacyJa.jsx')), termsJa: lazy(() => import('./pages/TermsJa.jsx')),
+  privacyKo: lazy(() => import('./pages/PrivacyKo.jsx')), termsKo: lazy(() => import('./pages/TermsKo.jsx')),
+  privacyIt: lazy(() => import('./pages/PrivacyIt.jsx')), termsIt: lazy(() => import('./pages/TermsIt.jsx')),
+  privacyEs: lazy(() => import('./pages/PrivacyEs.jsx')), termsEs: lazy(() => import('./pages/TermsEs.jsx')),
+  privacyPtBr: lazy(() => import('./pages/PrivacyPtBr.jsx')), termsPtBr: lazy(() => import('./pages/TermsPtBr.jsx')),
+  privacySv: lazy(() => import('./pages/PrivacySv.jsx')), termsSv: lazy(() => import('./pages/TermsSv.jsx')),
+  privacyNl: lazy(() => import('./pages/PrivacyNl.jsx')), termsNl: lazy(() => import('./pages/TermsNl.jsx')),
+  privacyDa: lazy(() => import('./pages/PrivacyDa.jsx')), termsDa: lazy(() => import('./pages/TermsDa.jsx')),
+}
 
 function getRoute() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/' // strip trailing slash
@@ -96,16 +112,21 @@ export default function ChartedApp() {
       <Nav navigate={navigate} />
       <main className="charted-main">
         {route === 'home' && <Home navigate={navigate} />}
-        {route === 'privacy' && <Privacy navigate={navigate} />}
-        {route === 'terms' && <Terms navigate={navigate} />}
-        {route === 'privacyFr' && <PrivacyFr navigate={navigate} />}
-        {route === 'termsFr' && <TermsFr navigate={navigate} />}
+        {LEGAL_PAGES[route] && <LegalPage component={LEGAL_PAGES[route]} navigate={navigate} />}
         {route === 'support' && <Support navigate={navigate} />}
         {route === 'information' && <RegionalIndex navigate={navigate} />}
         {CHARTED_ROUTE_META[route]?.languageGroup === 'essentialInfo' && <RegionalInfo language={CHARTED_ROUTE_META[route].lang} navigate={navigate} />}
       </main>
       <Footer navigate={navigate} />
     </div>
+  )
+}
+
+function LegalPage({ component: Page, navigate }) {
+  return (
+    <Suspense fallback={null}>
+      <Page navigate={navigate} />
+    </Suspense>
   )
 }
 

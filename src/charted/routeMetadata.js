@@ -1,28 +1,33 @@
 // 浏览器和静态构建共用路由表；产品独立域名不再带内部项目名。
-export function createRouteMetadata() {
-  return {
+//
+// 法务页译本（2026-12-20）：同一份文件的各语言版共用 legalGroup（privacy / terms），languageLabel 是语言切换链接文字。
+// draft: true 表示机翻稿待法务审校、未生效：createRouteMetadata() 默认剔除它们，生产构建不产出路径、
+// 不进 sitemap / hreflang，也不出现在语言切换里；只有 dev 服务器（includeDrafts）可预览。
+// 审校通过后：删页面里的 LegalDraftNotice、把 draft 改为 false，再按 README 的部署步骤发布。
+export function createRouteMetadata({ includeDrafts = false } = {}) {
+  const routes = {
     home: {
       path: '/', lang: 'en',
       title: 'Mapvoy — You\'ve been further than you think.',
       description: 'Every place in your photos, on a 3D globe. Mapvoy builds a travel map from the photos already on your iPhone, with your trips found and your countries counted.',
     },
     privacy: {
-      path: '/privacy', lang: 'en', alternate: 'privacyFr',
+      path: '/privacy', lang: 'en', legalGroup: 'privacy', languageLabel: 'English',
       title: 'Privacy Policy — Mapvoy',
       description: 'How Mapvoy processes your photo library locally, uses Apple and other service providers, and lets you control diagnostics and optional analytics.',
     },
     privacyFr: {
-      path: '/privacy/fr', lang: 'fr-CA', alternate: 'privacy',
+      path: '/privacy/fr', lang: 'fr-CA', legalGroup: 'privacy', languageLabel: 'Français (Canada)',
       title: 'Politique de confidentialité — Mapvoy',
       description: 'Traitement local des photos, services Apple et autres fournisseurs, diagnostics et analyses facultatives : vos renseignements et vos choix dans Mapvoy.',
     },
     terms: {
-      path: '/terms', lang: 'en', alternate: 'termsFr',
+      path: '/terms', lang: 'en', legalGroup: 'terms', languageLabel: 'English',
       title: 'Terms of Use — Mapvoy',
       description: 'Mapvoy Terms of Use. Subscription terms, your content, and how Mapvoy Pro works.',
     },
     termsFr: {
-      path: '/terms/fr', lang: 'fr-CA', alternate: 'terms',
+      path: '/terms/fr', lang: 'fr-CA', legalGroup: 'terms', languageLabel: 'Français (Canada)',
       title: 'Conditions d’utilisation — Mapvoy',
       description: 'Conditions d’utilisation de Mapvoy : abonnements, contenu personnel, Mapvoy Pro et droits des consommateurs.',
     },
@@ -137,12 +142,78 @@ export function createRouteMetadata() {
       description: 'Slovenské informácie o funkciách, používaní, predplatnom, odstúpení a osobných údajoch. Rozhranie Mapvoy je v angličtine a francúzštine.',
     },
   }
+  for (const translation of LEGAL_TRANSLATIONS) {
+    for (const group of ['privacy', 'terms']) {
+      const text = translation[group]
+      routes[group + translation.suffix] = {
+        path: `/${group}/${translation.slug}`, lang: translation.lang, legalGroup: group,
+        languageLabel: translation.languageLabel, draft: translation.draft,
+        title: text.title, description: text.description,
+      }
+    }
+  }
+  return Object.fromEntries(Object.entries(routes).filter(([, meta]) => includeDrafts || !meta.draft))
 }
 
-export const CHARTED_ROUTE_META = createRouteMetadata()
+// 隐私政策 / 使用条款的机翻译本。页面组件见 pages/Privacy<suffix>.jsx、pages/Terms<suffix>.jsx，
+// 与 ChartedApp.jsx 的 LEGAL_PAGES 一一对应。slug 是 URL 段（与 App 的 LanguagePacks/<lang>/legal.json 一致）。
+export const LEGAL_TRANSLATIONS = [
+  {
+    suffix: 'De', slug: 'de', lang: 'de', languageLabel: 'Deutsch', draft: true,
+    privacy: { title: 'Datenschutzerklärung — Mapvoy', description: 'Wie Mapvoy Ihre Fotomediathek lokal verarbeitet, Apple und andere Dienstleister nutzt und Ihnen Kontrolle über Diagnosedaten und optionale Analysen gibt.' },
+    terms: { title: 'Nutzungsbedingungen — Mapvoy', description: 'Nutzungsbedingungen von Mapvoy: Abonnements, Ihre Inhalte, Mapvoy Pro und Verbraucherrechte.' },
+  },
+  {
+    suffix: 'Ja', slug: 'ja', lang: 'ja', languageLabel: '日本語', draft: true,
+    privacy: { title: 'プライバシーポリシー — Mapvoy', description: 'Mapvoyによる写真ライブラリの端末内処理、Appleなどのサービス提供者の利用、診断データと任意の分析に関する選択について。' },
+    terms: { title: '利用規約 — Mapvoy', description: 'Mapvoyの利用規約：サブスクリプション、お客様のコンテンツ、Mapvoy Pro、消費者の権利。' },
+  },
+  {
+    suffix: 'Ko', slug: 'ko', lang: 'ko', languageLabel: '한국어', draft: true,
+    privacy: { title: '개인정보 처리방침 — Mapvoy', description: 'Mapvoy의 사진 보관함 기기 내 처리, Apple 및 기타 서비스 제공자 이용, 진단 정보와 선택적 분석에 대한 이용자의 선택.' },
+    terms: { title: '이용약관 — Mapvoy', description: 'Mapvoy 이용약관: 구독, 이용자의 콘텐츠, Mapvoy Pro 및 소비자 권리.' },
+  },
+  {
+    suffix: 'It', slug: 'it', lang: 'it', languageLabel: 'Italiano', draft: true,
+    privacy: { title: 'Informativa sulla privacy — Mapvoy', description: 'Come Mapvoy elabora localmente la tua libreria foto, quali fornitori utilizza e come puoi controllare diagnostica e analisi facoltative.' },
+    terms: { title: 'Condizioni d’uso — Mapvoy', description: 'Condizioni d’uso di Mapvoy: abbonamenti, i tuoi contenuti, Mapvoy Pro e diritti dei consumatori.' },
+  },
+  {
+    suffix: 'Es', slug: 'es', lang: 'es', languageLabel: 'Español', draft: true,
+    privacy: { title: 'Política de privacidad — Mapvoy', description: 'Cómo Mapvoy procesa su fototeca en el dispositivo, qué proveedores utiliza y cómo puede controlar los diagnósticos y la analítica opcional.' },
+    terms: { title: 'Condiciones de uso — Mapvoy', description: 'Condiciones de uso de Mapvoy: suscripciones, su contenido, Mapvoy Pro y derechos de los consumidores.' },
+  },
+  {
+    suffix: 'PtBr', slug: 'pt-br', lang: 'pt-BR', languageLabel: 'Português (Brasil)', draft: true,
+    privacy: { title: 'Política de Privacidade — Mapvoy', description: 'Como o Mapvoy trata sua fototeca no dispositivo, quais fornecedores utiliza e como você controla diagnósticos e análises opcionais.' },
+    terms: { title: 'Termos de Uso — Mapvoy', description: 'Termos de Uso do Mapvoy: assinaturas, seu conteúdo, Mapvoy Pro e direitos do consumidor.' },
+  },
+  {
+    suffix: 'Sv', slug: 'sv', lang: 'sv', languageLabel: 'Svenska', draft: true,
+    privacy: { title: 'Integritetspolicy — Mapvoy', description: 'Hur Mapvoy behandlar ditt fotobibliotek lokalt, vilka leverantörer som används och hur du styr diagnostik och valfri analys.' },
+    terms: { title: 'Användarvillkor — Mapvoy', description: 'Användarvillkor för Mapvoy: prenumerationer, ditt innehåll, Mapvoy Pro och konsumenträttigheter.' },
+  },
+  {
+    suffix: 'Nl', slug: 'nl', lang: 'nl', languageLabel: 'Nederlands', draft: true,
+    privacy: { title: 'Privacybeleid — Mapvoy', description: 'Hoe Mapvoy uw fotobibliotheek lokaal verwerkt, welke dienstverleners worden gebruikt en hoe u diagnostiek en optionele analyses beheert.' },
+    terms: { title: 'Gebruiksvoorwaarden — Mapvoy', description: 'Gebruiksvoorwaarden van Mapvoy: abonnementen, uw inhoud, Mapvoy Pro en consumentenrechten.' },
+  },
+  {
+    suffix: 'Da', slug: 'da', lang: 'da', languageLabel: 'Dansk', draft: true,
+    privacy: { title: 'Privatlivspolitik — Mapvoy', description: 'Sådan behandler Mapvoy dit fotobibliotek lokalt, hvilke leverandører der bruges, og hvordan du styrer diagnosticering og valgfri analyse.' },
+    terms: { title: 'Brugsvilkår — Mapvoy', description: 'Brugsvilkår for Mapvoy: abonnementer, dit indhold, Mapvoy Pro og forbrugerrettigheder.' },
+  },
+]
+
+export const CHARTED_ROUTE_META = createRouteMetadata({ includeDrafts: Boolean(import.meta.env?.DEV) })
 
 export function routeLanguageAlternates(meta, routes = CHARTED_ROUTE_META) {
   // 必要告知互为译本；不将精简告知伪标为完整 Privacy/Terms 的语言替代。
   if (meta.languageGroup) return Object.values(routes).filter((route) => route.languageGroup === meta.languageGroup)
-  return meta.alternate ? [meta, routes[meta.alternate]] : []
+  // 完整 Privacy / Terms 只与同一 legalGroup 的已发布译本互为替代（草稿已在 createRouteMetadata 里剔除）。
+  if (meta.legalGroup) {
+    const group = Object.values(routes).filter((route) => route.legalGroup === meta.legalGroup)
+    return group.length > 1 ? group : []
+  }
+  return []
 }
