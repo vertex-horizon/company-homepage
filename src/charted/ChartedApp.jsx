@@ -15,10 +15,12 @@ import { CHARTED_ROUTE_META, routeLanguageAlternates } from './routeMetadata.js'
 /** Mapvoy product site. Public routes are rooted at mapvoy.app. */
 
 // 法务页译本：路由键 → 页面组件（路由元数据见 routeMetadata.js 的 LEGAL_TRANSLATIONS）。
-// 英法两页随主包加载；其他语言按需加载，每种语言一个独立 chunk，不拖大主包。草稿路由在生产构建中不存在，
-// 对应 chunk 虽然产出但不会被任何页面请求。
+// 英法两页随主包加载；其他语言按需加载，每种语言一个独立 chunk，不拖大主包。
+// 草稿译本放在 import.meta.env.DEV 分支里：生产构建删掉这些动态 import，不产出草稿 chunk，
+// 正式站点的静态资源里也就没有草稿文本。发布某种语言时把它的两行移出 DEV 分支（见 routeMetadata.js）。
 const LEGAL_PAGES = {
   privacy: Privacy, terms: Terms, privacyFr: PrivacyFr, termsFr: TermsFr,
+  ...(import.meta.env.DEV ? {
   privacyDe: lazy(() => import('./pages/PrivacyDe.jsx')), termsDe: lazy(() => import('./pages/TermsDe.jsx')),
   privacyJa: lazy(() => import('./pages/PrivacyJa.jsx')), termsJa: lazy(() => import('./pages/TermsJa.jsx')),
   privacyKo: lazy(() => import('./pages/PrivacyKo.jsx')), termsKo: lazy(() => import('./pages/TermsKo.jsx')),
@@ -28,6 +30,7 @@ const LEGAL_PAGES = {
   privacySv: lazy(() => import('./pages/PrivacySv.jsx')), termsSv: lazy(() => import('./pages/TermsSv.jsx')),
   privacyNl: lazy(() => import('./pages/PrivacyNl.jsx')), termsNl: lazy(() => import('./pages/TermsNl.jsx')),
   privacyDa: lazy(() => import('./pages/PrivacyDa.jsx')), termsDa: lazy(() => import('./pages/TermsDa.jsx')),
+  } : {}),
 }
 
 function getRoute() {

@@ -25,6 +25,9 @@ export const optionalTransferInformation = {
       "La confirmation du partage facultatif choisi est enregistrée sur votre appareil avec la version et la date de l’information existantes. Un ancien enregistrement garde sa version initiale ; il n’est pas réécrit comme preuve de lecture d’une information ultérieure. Si le destinataire, la finalité, les pays, les données, la durée ou les effets du refus changent effectivement, nous examinerons et fournirons l’information et le consentement actualisés requis par la loi avant ce changement."
     ]
   },
+  // 草稿译本（de…da，机翻待法务审校）只在 dev 服务器存在：生产构建把 import.meta.env.DEV 换成 false 后整段删除，
+  // 正式产物不含草稿文本。发布某种语言时把它的条目移出此分支（见 routeMetadata.js 的发布步骤）。
+  ...(import.meta.env?.DEV ? {
   "de": {
     "title": "4.4 Optionale Übermittlung ins Ausland",
     "paragraphs": [
@@ -133,4 +136,5 @@ export const optionalTransferInformation = {
       "Din bekræftelse for det valgte valgfrie formål registreres på din enhed med den eksisterende meddelelsesversion og tidspunktet. En ældre registrering bevarer sin oprindelige version; den omskrives ikke som bevis for, at du har læst en senere meddelelse. Hvis modtageren, formålet, behandlingslandene, dataene, opbevaringen eller virkningerne af at afvise faktisk ændres, gennemgår vi ændringen og giver enhver lovpligtig opdateret meddelelse og indhenter ethvert lovpligtigt samtykke før den ændrede behandling."
     ]
   }
+  } : {}),
 }

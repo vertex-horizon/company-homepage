@@ -157,7 +157,15 @@ export function createRouteMetadata({ includeDrafts = false } = {}) {
 
 // 隐私政策 / 使用条款的机翻译本。页面组件见 pages/Privacy<suffix>.jsx、pages/Terms<suffix>.jsx，
 // 与 ChartedApp.jsx 的 LEGAL_PAGES 一一对应。slug 是 URL 段（与 App 的 LanguagePacks/<lang>/legal.json 一致）。
-export const LEGAL_TRANSLATIONS = [
+//
+// 草稿译本整组放在 import.meta.env.DEV 三元式里：生产构建里 Vite 把它替换成 false，Rollup 连同数组字面量一起删掉，
+// 正式产物不含任何草稿标题／描述（只靠 draft 过滤会剔除路由，但文本仍会被打进主包）。Node 侧（vite.config.js
+// 生成静态页与 sitemap）没有 import.meta.env，同样得到空数组。
+// 发布某种语言：删掉其页面的 LegalDraftNotice，把条目从 DRAFT_LEGAL_TRANSLATIONS 移到 PUBLISHED_LEGAL_TRANSLATIONS、
+// draft 改为 false，并同步把 ChartedApp.jsx 的页面和 optionalTransferInformation.js 的段落移出 DEV 分支。
+const PUBLISHED_LEGAL_TRANSLATIONS = []
+
+const DRAFT_LEGAL_TRANSLATIONS = import.meta.env?.DEV ? [
   {
     suffix: 'De', slug: 'de', lang: 'de', languageLabel: 'Deutsch', draft: true,
     privacy: { title: 'Datenschutzerklärung — Mapvoy', description: 'Wie Mapvoy Ihre Fotomediathek lokal verarbeitet, Apple und andere Dienstleister nutzt und Ihnen Kontrolle über Diagnosedaten und optionale Analysen gibt.' },
@@ -203,7 +211,9 @@ export const LEGAL_TRANSLATIONS = [
     privacy: { title: 'Privatlivspolitik — Mapvoy', description: 'Sådan behandler Mapvoy dit fotobibliotek lokalt, hvilke leverandører der bruges, og hvordan du styrer diagnosticering og valgfri analyse.' },
     terms: { title: 'Brugsvilkår — Mapvoy', description: 'Brugsvilkår for Mapvoy: abonnementer, dit indhold, Mapvoy Pro og forbrugerrettigheder.' },
   },
-]
+] : []
+
+export const LEGAL_TRANSLATIONS = [...PUBLISHED_LEGAL_TRANSLATIONS, ...DRAFT_LEGAL_TRANSLATIONS]
 
 export const CHARTED_ROUTE_META = createRouteMetadata({ includeDrafts: Boolean(import.meta.env?.DEV) })
 
